@@ -1,0 +1,16 @@
+<component schema="1" version="0.1.0" uid="uid://proxqjsomrhb5eyj3kn5pg3esm" name="OAK-D Lite AF">
+  <procurement kind="purchased" manufacturer="Luxonis" part_number="A00483" product_url="https://checkout.luxonis.com/products/oak-d-lite-1?variant=42583102456031"/>
+  <physical_material id="aluminum" name="Aluminum housing" density="2700" friction="0.50" provenance="Estimated alloy, finish and contact coefficient."/>
+  <solid id="housing" label="Luxonis OAK-D Lite AF" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="aluminum" mass="0.061" center="0 0 0" inertia="0.00000554210416667 0.0000460804166667 0.0000436518541667 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <interface id="usb" kind="usb" role="device"/>
+  <camera id="depth" label="Stereo depth" body="housing" position="0 0.0127 0" rotation="0 0.707106781187 0.707106781187 0" format="depth" width="640" height="360" intrinsics="462 414 320 180" stereo="0.075 450 0.03125" min_m="0.4" max_m="8" period_ns="34000000" freshness_ns="102000000" power_w="3.5"/>
+  <camera id="rgb" label="RGB stream" body="housing" position="0 0.0127 0" rotation="0 0.707106781187 0.707106781187 0" format="rgb" width="640" height="360" intrinsics="462 414 320 180" min_m="0.08" max_m="12" period_ns="34000000" freshness_ns="102000000" power_w="1.2"/>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="1000000">
+    <hardware_requirement id="capture" interface="usb" kind="usb"/>
+  </driver>
+  <simulation>
+    <map_rgb_camera port="rgb.frame" target="rgb"/>
+    <map_depth_camera port="depth.frame" target="depth"/>
+  </simulation>
+</component>

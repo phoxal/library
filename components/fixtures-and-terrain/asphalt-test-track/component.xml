@@ -1,0 +1,10 @@
+<component schema="1" version="0.1.0" uid="uid://45avuuiuhjagrixbkx26gcczt4" name="Asphalt dry–wet test track" category="Fixtures &amp; Terrain" tags="terrain, asphalt, dry, wet, friction, track, Test terrain">
+  <physical_material id="asphalt_dry" name="Asphalt - dry" density="2350" friction="0.9" restitution="0.05" provenance="Illustrative dry asphalt. Contact coefficients depend on aggregate, tire and loading."/>
+  <physical_material id="asphalt_wet" name="Asphalt - wet" density="2350" friction="0.35" restitution="0.02" provenance="Illustrative wet asphalt under reduced grip. Water depth and speed effects are outside this surface model."/>
+  <physical_material id="roadbed" name="Compacted asphalt base" density="2350" friction="0.6" provenance="Illustrative aggregate contact on the closed track sides and base."/>
+  <solid id="deck" label="Crowned asphalt road section" geometry="glb" asset="assets/asphalt-test-track.glb" scale="0.001" up="+Y" forward="+X" collider="static_mesh" physical_material="roadbed" mass="141" center="0.8 0 -0.033" inertia="4.6 30.1 34.5 0 0 0" color="1 1 1 1">
+    <material_region material="dry_asphalt" physical_material="asphalt_dry"/>
+    <material_region material="wet_asphalt" physical_material="asphalt_wet"/>
+  </solid>
+  <primary body="deck"/>
+</component>

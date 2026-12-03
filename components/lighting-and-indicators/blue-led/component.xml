@@ -1,0 +1,13 @@
+<component schema="1" version="0.1.0" uid="uid://kaww4eipe5gbzlvctrr2ahmliq" name="5 mm Blue Breadboard LED" category="Lighting &amp; Indicators" tags="LED, blue, through-hole, breadboard, light">
+  <physical_material id="epoxy" name="Epoxy LED lens" density="1180" friction="0.55" provenance="The datasheet describes a diffused lens. Epoxy contact and its coefficients are estimates. The metal leads remain in the manual mass."/>
+  <solid id="package" physical_material="epoxy" label="5 mm diffused blue LED" geometry="glb" asset="assets/blue-led.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="0.0003" center="0.003 0 0.004" inertia="0.0000000022 0.0000000034 0.0000000027 0 0 0" color="1 1 1 1"/>
+  <primary body="package"/>
+  <light id="indicator" label="Blue LED die" body="package" model="indicator" position="0.002696245224 0 0.004376063179" rotation="0 0.587785252292 0 0.809016994375" color="0.22 0.42 1" power_w="0.066" peak_cd="0.9" half_intensity_deg="30" range_m="0.5" emitter_radius_m="0.00022"/>
+  <interface id="signal" kind="gpio"/>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="2000000">
+    <hardware_requirement id="output" interface="signal" kind="gpio"/>
+  </driver>
+  <simulation>
+    <map_light port="light.set" targets="indicator" delivery="continuous"/>
+  </simulation>
+</component>

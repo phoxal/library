@@ -1,0 +1,5 @@
+<scene schema="1" version="0.1.0" uid="uid://5bv5zlljk5ohfeunrk3ugptxfy" name="Grip and lift a rigid egg Scene">
+  <include id="table" ownership="external" uid="uid://tpjm5kgrabb3bjxiyldeay72li" path="../../../../components/fixtures-and-terrain/table/component.xml" position="-0.58 -0.14 0.29" placement="fixed"><anchor endpoint="primary"/></include>
+  <include id="conveyor" ownership="external" uid="uid://gsc5qv76gng5lel623r5acvvvu" path="../../../../components/fixtures-and-terrain/conveyor/component.xml" position="-0.65 0.55 0.9" placement="fixed"><anchor endpoint="primary"/></include>
+  <include id="egg" ownership="external" uid="uid://2uuk3cnjqnb3xkqkhxaavws76a" path="../../../../components/fixtures-and-terrain/egg/component.xml" position="-0.4919 -0.1333 1.119"/>
+</scene>

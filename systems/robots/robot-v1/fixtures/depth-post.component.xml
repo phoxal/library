@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://js244jbff5hylilo3cbwezprgq" name="Thin obstacle">
+  <physical_material id="surface" name="Post surface" density="600" friction="0.7" restitution="0"/>
+  <solid id="post" label="Post" geometry="box" size="0.024 0.004 0.20" color="0.85 0.46 0.16 1" physical_material="surface"/>
+  <primary body="post"/>
+</component>

@@ -1,0 +1,13 @@
+<component schema="1" version="0.1.0" uid="uid://yhds4nwisakla6hpidho6kgo4q" name="Emergency-stop proxy" category="Power &amp; Safety" tags="emergency stop, button, momentary, proxy, safety interface">
+  <physical_material id="polymer" name="Polymer enclosure" density="1150" friction="0.55" provenance="Assumed ABS or PC, not material-tested."/>
+  <physical_material id="steel" name="Metal mounting flange" density="7850" friction="0.55" provenance="Approximate steel-dominant contact model."/>
+  <solid id="base" label="Switch housing" geometry="glb" asset="assets/base.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="steel" mass="0.075" center="0 0 0" inertia="0.00002365625 0.00002365625 0.0000242 0 0 0" color="1 1 1 1"/>
+  <solid id="plunger" label="Mushroom head" geometry="glb" asset="assets/plunger.glb" scale="1" up="+Z" forward="+X" collider="cylinders" physical_material="polymer" mass="0.025" center="0 0 0" inertia="0.0000104208333333 0.0000104208333333 0.0000145041666667 0 0 0" color="1 1 1 1" position="0 0 0.025">
+    <collision_cylinder region="Mushroom cap" radius="0.0295" min_z="0.003" max_z="0.021"/>
+  </solid>
+  <joint id="stroke" label="Plunger travel" kind="linear" a="base" b="plunger" frame_a="0 0 0.025" axis="0 0 1" min="-0.008" max="0">
+    <mechanics rest="0" stiffness="1000" damping="5" max_effort="18"/>
+  </joint>
+  <contact_sensor id="stop_switch" label="Momentary contact" body="plunger" against="base" period_ns="10000000" freshness_ns="30000000" power_w="0.02"/>
+  <primary body="base"/>
+</component>

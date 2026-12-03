@@ -1,0 +1,12 @@
+<system schema="1" version="0.1.0" uid="uid://jstyfuzoinebdchumosoacg4bq" name="Perception bench instruments" category="Fixtures &amp; Terrain" tags="camera, LiDAR, range, rail, Calibration fixture" self_collision="off">
+  <include id="rail" ownership="owned" path="component.xml"/>
+  <primary child="rail"/>
+  <include id="distance" ownership="external" uid="uid://aps445m4ibcqppw5n4xbd6ija4" path="../../../components/sensing/tfmini-s/component.xml" position="-0.00628 -0.19 0.05"/>
+  <include id="blind" ownership="external" uid="uid://aps445m4ibcqppw5n4xbd6ija4" path="../../../components/sensing/tfmini-s/component.xml" position="0.018 -0.405 0.05" rotation="0 0 1 0"/>
+  <include id="lidar" ownership="external" uid="uid://wp7wpldtybb6lflog732kmtzpi" path="../../../components/sensing/rplidar-a1/component.xml" position="0 0.245 0.05"/>
+  <include id="d435" ownership="external" uid="uid://mdeldhfnzrd2jorvvybgifscti" path="../../../components/sensing/realsense-d435/component.xml" position="-0.0082 0.045 0.05"/>
+  <attachment id="distance_bracket" a="rail.solid:rail" b="distance.hardware.solid:housing" frame_a="-0.00628 -0.19 0.05" geometry_a="25cc9d62746b03d4fb413bf5126f44fda891b998715829f6e7609b60d603d4a1" geometry_b="a7e915a72271ea83e446d621a4cc037bb5c472032b0f25dc1045666bfdc81016"/>
+  <attachment id="blind_bracket" a="rail.solid:rail" b="blind.hardware.solid:housing" frame_a="0.018 -0.405 0.05" rotation_a="0 0 1 0" geometry_a="25cc9d62746b03d4fb413bf5126f44fda891b998715829f6e7609b60d603d4a1" geometry_b="a7e915a72271ea83e446d621a4cc037bb5c472032b0f25dc1045666bfdc81016"/>
+  <attachment id="lidar_bracket" a="rail.solid:rail" b="lidar.hardware.solid:housing" frame_a="0 0.245 0.05" geometry_a="25cc9d62746b03d4fb413bf5126f44fda891b998715829f6e7609b60d603d4a1" geometry_b="46e4b9fa5c1d913f02b403faeb37aa0af59b6ed76a9ae70cbbf6d6f7017b51c5"/>
+  <attachment id="camera_bracket" a="rail.solid:rail" b="d435.hardware.solid:housing" frame_a="-0.0082 0.045 0.05" geometry_a="25cc9d62746b03d4fb413bf5126f44fda891b998715829f6e7609b60d603d4a1" geometry_b="aeea2b7b852fe145a010bbd9d588a4e3278e54d1aa1c8eb8b54f2ea0047ecdca"/>
+</system>

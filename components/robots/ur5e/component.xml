@@ -1,0 +1,48 @@
+<component schema="1" version="0.1.0" uid="uid://tqcav7qrwbd5fcvoujoyytlidu" name="UR5e arm" category="Robots" tags="arm,UR5e">
+  <physical_material id="aluminum" name="Aluminum link shell" density="2700" friction="0.5" provenance="Structural aluminum is a contact approximation for the link envelopes. Covers, internals and mass properties follow the existing link model. Finishes and friction are unverified."/>
+  <solid id="base" physical_material="aluminum" label="Base" geometry="glb" asset="assets/base.glb" scale="1" up="+Z" forward="+X" position="0 0 0" rotation="0 0 0 1" collider="convex" mass="4.0" center="0 0 0.025" inertia="0.004 0.004 0.007 0 0 0" color="1 1 1 1" />
+  <solid id="shoulder" physical_material="aluminum" label="Shoulder" geometry="glb" asset="assets/shoulder.glb" scale="1" up="+Z" forward="+X" position="0 0 0.1625" rotation="0 0 0 1" collider="convex" mass="3.761" center="0 -0.00193 -0.02561" inertia="0.0070021 0.00657286 0.00648091 1.053e-05 7.3e-07 -0.00049994" color="1 1 1 1" />
+  <solid id="upper_arm" physical_material="aluminum" label="Upper Arm" geometry="glb" asset="assets/upper_arm.glb" scale="1" up="+Z" forward="+X" position="0 0 0.1625" rotation="0.707106781187 0 0 0.707106781187" collider="convex" mass="8.058" center="-0.2125 0 0.11336" inertia="0.01505885 0.33388086 0.33247207 -5.4e-05 5.63e-06 -1.81e-06" color="1 1 1 1" />
+  <solid id="forearm" physical_material="aluminum" label="Forearm" geometry="glb" asset="assets/forearm.glb" scale="1" up="+Z" forward="+X" position="-0.425 0 0.1625" rotation="0.707106781187 0 0 0.707106781187" collider="convex" mass="2.846" center="-0.2422 0 0.0265" inertia="0.00399632 0.07879254 0.0784851 -1.365e-05 0.00137272 -6.6e-06" color="1 1 1 1" />
+  <solid id="wrist_1" physical_material="aluminum" label="Wrist 1" geometry="glb" asset="assets/wrist_1.glb" scale="1" up="+Z" forward="+X" position="-0.8172 -0.1333 0.1625" rotation="0.707106781187 0 0 0.707106781187" collider="convex" mass="1.37" center="0 -0.01634 -0.0018" inertia="0.00165491 0.00126279 0.00135962 4.38e-06 -2.82e-06 -0.00010157" color="1 1 1 1" />
+  <solid id="wrist_2" physical_material="aluminum" label="Wrist 2" geometry="glb" asset="assets/wrist_2.glb" scale="1" up="+Z" forward="+X" position="-0.8172 -0.1333 0.0628" rotation="1 0 0 0" collider="convex" mass="1.3" center="0 0.01634 -0.0018" inertia="0.00135617 0.00096614 0.00127827 4.44e-06 2.74e-06 5.048e-05" color="1 1 1 1" />
+  <solid id="wrist_3" physical_material="aluminum" label="Wrist 3" geometry="glb" asset="assets/wrist_3.glb" scale="1" up="+Z" forward="+X" position="-0.8172 -0.2329 0.0628" rotation="0.707106781187 0 0 0.707106781187" collider="convex" mass="0.365" center="0 0 -0.001159" inertia="0.00018694 0.00018908 0.00025756 6e-08 -1.7e-07 -9.2e-07" color="1 1 1 1" />
+  <joint id="base_pan" label="Base Pan" kind="rotational" a="base" b="shoulder" frame_a="0 0 0.1625" rotation_a="0 0 0 1" axis="0 0 1" initial="0" min="-2.8" max="2.8">
+    <actuation max_torque="150" max_speed="120" idle_w="0.5" max_w="2000" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.00001" power_w="0.02" />
+    <brake damping="0.1" max_torque="1" />
+  </joint>
+  <joint id="shoulder_lift" label="Shoulder Lift" kind="rotational" a="shoulder" b="upper_arm" frame_a="0 0 0" rotation_a="0.707106781187 0 0 0.707106781187" axis="0 0 1" initial="-1.5707963267949" min="-2.8" max="2.8">
+    <actuation max_torque="150" max_speed="120" idle_w="0.5" max_w="2000" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.00001" power_w="0.02" />
+    <brake damping="0.1" max_torque="1" />
+  </joint>
+  <joint id="elbow" label="Elbow" kind="rotational" a="upper_arm" b="forearm" frame_a="-0.425 0 0" rotation_a="0 0 0 1" axis="0 0 1" initial="1.5707963267949" min="-2.8" max="2.8">
+    <actuation max_torque="150" max_speed="120" idle_w="0.5" max_w="2000" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.00001" power_w="0.02" />
+    <brake damping="0.1" max_torque="1" />
+  </joint>
+  <joint id="wrist_pitch" label="Wrist Pitch" kind="rotational" a="forearm" b="wrist_1" frame_a="-0.3922 0 0.1333" rotation_a="0 0 0 1" axis="0 0 1" initial="-1.5707963267949" min="-2.8" max="2.8">
+    <actuation max_torque="28" max_speed="120" idle_w="0.5" max_w="2000" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.00001" power_w="0.02" />
+    <brake damping="0.1" max_torque="1" />
+  </joint>
+  <joint id="wrist_roll" label="Wrist Roll" kind="rotational" a="wrist_1" b="wrist_2" frame_a="0 -0.0997 0" rotation_a="0.707106781187 0 0 0.707106781187" axis="0 0 1" initial="-1.5707963267949" min="-2.8" max="2.8">
+    <actuation max_torque="28" max_speed="120" idle_w="0.5" max_w="2000" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.00001" power_w="0.02" />
+    <brake damping="0.1" max_torque="1" />
+  </joint>
+  <joint id="tool_roll" label="Tool Roll" kind="rotational" a="wrist_2" b="wrist_3" frame_a="0 0.0996 0" rotation_a="-0.707106781187 0 0 0.707106781187" axis="0 0 1" initial="0" min="-2.8" max="2.8">
+    <actuation max_torque="28" max_speed="120" idle_w="0.5" max_w="2000" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.00001" power_w="0.02" />
+    <brake damping="0.1" max_torque="1" />
+  </joint>
+  <primary body="base" />
+  <battery id="supply" body="base" capacity_j="1000000" initial_j="1000000" max_w="15000" voltage="48" />
+  <computing id="controller" body="base" profile="phoxal.virtual.v1" />
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="262144" fuel_per_callback="4000000" />
+  <simulation>
+    <custom_port port="motion"/>
+    <custom_port port="target"/>
+  </simulation>
+</component>

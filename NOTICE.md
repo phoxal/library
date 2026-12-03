@@ -1,0 +1,7 @@
+# Third-party notices
+
+| Files | Source and terms |
+| --- | --- |
+| UR5e visual link GLBs | Converted from the pinned [Universal Robots ROS 2 description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/0eb1a861f7772fceb38510d90fa2f98ec668070c). The [upstream BSD notice](components/robots/ur5e/assets/LICENSE.upstream) and [mesh provenance](components/robots/ur5e/assets/provenance.json) accompany the assets. |
+| ESP32-DevKitC V4 STEP and viewport mesh | The archived STEP is the [Innerscene ESP32-DevKitC model](https://www.innerscene.com/tools/library/3d-parts/esp32-devkitc-v4-layout-1ab70892), dedicated under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The viewport mesh was generated from that STEP. See the [package notes](components/computing-and-communications/esp32-devkitc-v4/README.md) and [file checksums](components/computing-and-communications/esp32-devkitc-v4/assets/SHA256SUMS). |
+| OAK-D Lite AF Driver patches | `depthai-descriptors.patch` modifies the pinned [DepthAI Core source](https://github.com/luxonis/depthai-core/tree/bd34eb5637640f23250170acc37f08ef11fc2c5f), distributed under its [MIT license](components/sensing/oak-d-lite-af/driver/hardware/native/LICENSE.depthai). `xlink-descriptors.patch` modifies the pinned [XLink source](https://github.com/luxonis/XLink/tree/b0be8f9d9d24eac43fbe4ac9313f9afe425c6dba), distributed under its [Apache 2.0 license](components/sensing/oak-d-lite-af/driver/hardware/native/LICENSE.xlink). |

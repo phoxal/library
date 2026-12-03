@@ -1,0 +1,31 @@
+<physical_materials schema="1">
+  <!-- Reference densities and contact assumptions are documented in README.md. -->
+  <physical_material id="abs" name="ABS" density="1040" friction="0.40" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="pom" name="Acetal (POM)" density="1400" friction="0.25" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="pmma" name="Acrylic (PMMA)" density="1180" friction="0.40" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="hdpe" name="HDPE" density="950" friction="0.25" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="nylon_6" name="Nylon 6 (PA6)" density="1140" friction="0.35" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="petg" name="PETG" density="1250" friction="0.40" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="pla" name="PLA" density="1240" friction="0.40" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="polycarbonate" name="Polycarbonate (PC)" density="1190" friction="0.40" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="polypropylene" name="Polypropylene (PP)" density="900" friction="0.35" provenance="Nominal density. Illustrative contact values."/>
+
+  <physical_material id="aluminum_6061" name="Aluminum 6061" density="2700" friction="0.50" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="brass_c360" name="Brass C360" density="8500" friction="0.50" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="copper_c110" name="Copper C110" density="8910" friction="0.50" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="gray_cast_iron" name="Gray Cast Iron" density="7100" friction="0.50" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="mild_steel" name="Mild Steel" density="7850" friction="0.50" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="stainless_steel_304" name="Stainless Steel 304" density="7900" friction="0.50" provenance="Nominal density. Illustrative contact values."/>
+
+  <physical_material id="rubber" name="Rubber" density="1100" friction="1.10" provenance="Illustrative preset"/>
+  <physical_material id="silicone_rubber" name="Silicone Rubber" density="1130" friction="0.90" provenance="Nominal density. Illustrative contact values."/>
+
+  <physical_material id="birch_plywood" name="Birch Plywood" density="680" friction="0.60" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="concrete" name="Concrete" density="2400" friction="0.80" provenance="Nominal density. Illustrative contact values."/>
+  <physical_material id="soda_lime_glass" name="Soda-Lime Glass" density="2500" friction="0.40" provenance="Nominal density. Illustrative contact values."/>
+
+  <physical_material id="asphalt" name="Asphalt" density="2300" friction="0.90" provenance="General-purpose preset using dry asphalt values."/>
+  <physical_material id="dry_asphalt" name="Asphalt - Dry" density="2300" friction="0.90" provenance="Illustrative preset"/>
+  <physical_material id="icy_asphalt" name="Asphalt - Icy" density="2300" friction="0.03" provenance="Illustrative preset"/>
+  <physical_material id="wet_asphalt" name="Asphalt - Wet" density="2300" friction="0.35" provenance="Illustrative preset"/>
+</physical_materials>

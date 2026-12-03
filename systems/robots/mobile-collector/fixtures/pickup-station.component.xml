@@ -1,0 +1,8 @@
+<component schema="1" version="0.1.0" uid="uid://oww23tqnkna7pclh6rfl4rrc3y" name="Pickup station">
+  <physical_material id="aluminum" name="Extruded aluminum" density="2700" friction="0.5" restitution="0"/>
+  <physical_material id="polymer" name="Fixture polymer" density="1240" friction="0.6" restitution="0"/>
+  <solid id="stand" label="Pickup pedestal" geometry="box" size="0.03 0.03 0.121" position="0 0 0.0605" color="0.29 0.38 0.43 1" physical_material="aluminum"/>
+  <solid id="pad" label="Pickup pad" geometry="box" size="0.046 0.046 0.008" position="0 0 0.125" color="0.30 0.62 0.68 1" physical_material="polymer"/>
+  <joint id="pad_mount" label="Pad mount" kind="fixed" a="stand" b="pad" frame_a="0 0 0.0645" collide="false"/>
+  <primary body="stand"/>
+</component>

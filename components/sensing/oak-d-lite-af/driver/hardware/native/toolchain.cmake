@@ -1,0 +1,3 @@
+set(CMAKE_POSITION_INDEPENDENT_CODE ON CACHE BOOL "Build position independent libraries" FORCE)
+set(CMAKE_C_FLAGS_INIT "-fPIC")
+set(CMAKE_CXX_FLAGS_INIT "-fPIC")

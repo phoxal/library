@@ -1,0 +1,64 @@
+<system schema="1" version="0.1.0" uid="uid://5kxlp5nn345u4vx2izkwd6wbve" name="Phoxal Robot V1" category="Robots" tags="three-wheel, rover, 2WD, Phase 1, prototype" self_collision="off">
+  <include id="frame" label="Chassis" ownership="external" path="../../../components/motion-and-mechanics/rover-chassis/component.xml" uid="uid://2irksk746veivohnr4dh3p4qjy"/>
+  <include id="rear_caster" label="Rear swivel caster" ownership="external" path="../../../components/motion-and-mechanics/passive-caster/component.xml" uid="uid://wcucqx3uy5gclm7mn6xh5oymte" position="-0.182 0 -0.0355"/>
+  <primary child="frame"/>
+  <host component="jetson" computing="host"/>
+  <include id="left_drive" label="Left DDSM115" ownership="external" path="../../../components/motion-and-mechanics/ddsm115/component.xml" uid="uid://ay63ydpgdvhy5in3z5g2cqyycq" position="0.145 0.15 -0.03965" rotation="-0.707106781187 0 0 0.707106781187"/>
+  <include id="right_drive" label="Right DDSM115" ownership="external" path="../../../components/motion-and-mechanics/ddsm115/component.xml" uid="uid://ay63ydpgdvhy5in3z5g2cqyycq" position="0.145 -0.15 -0.03965" rotation="0.707106781187 0 0 0.707106781187"/>
+  <include id="battery" label="Battery pack" ownership="external" path="../../../components/power-and-safety/makita-bl1860b/component.xml" uid="uid://b7izwq4yj7a5cl2hvrfzfcxhnu" position="-0.105 0 0.062"/>
+  <include id="jetson" label="Jetson Orin Nano" ownership="external" path="../../../components/computing-and-communications/jetson-orin-nano/component.xml" uid="uid://szkakircj64zqagfpnvpirwdry" position="0.055 0 0.0344"/>
+  <include id="camera" label="OAK-D Lite AF" ownership="external" path="../../../components/sensing/oak-d-lite-af/component.xml" uid="uid://57eotxasngg5qfvcpfx7qi6tnm" position="0.23 0 0.0465" rotation="0 0 -0.707106781187 0.707106781187"/>
+  <include id="imu" label="BNO085 IMU" ownership="external" path="../../../components/sensing/bno085-imu/component.xml" uid="uid://6ms5a3dfbrldudsrjdorcbzmhq" position="-0.021 0 0.0344"/>
+  <include id="estop" label="Emergency-stop proxy" ownership="external" path="../../../components/power-and-safety/emergency-stop/component.xml" uid="uid://yhds4nwisakla6hpidho6kgo4q" position="-0.195 0 0.049"/>
+  <include id="rs485" label="USB-to-RS485 adapter" ownership="external" path="../../../components/computing-and-communications/waveshare-usb-rs485/component.xml" uid="uid://jjyboyvc4likyag2shrb3em4vy" position="0.06 -0.08 0.0395"/>
+  <include id="monitor" label="Power monitor" ownership="external" path="../../../components/power-and-safety/ina226-power-monitor/component.xml" uid="uid://ytd5jpsqvul7snisiuqrvfxxqm" position="-0.04 0.075 0.0344"/>
+  <include id="buck_5v" label="5 V regulator" ownership="external" path="../../../components/power-and-safety/pololu-d24v90f5/component.xml" uid="uid://4pgwj4wl5n3i56u6isnmk2pmpu" position="-0.07 -0.075 0.0344"/>
+  <include id="wifi" label="Wi-Fi module" ownership="external" path="../../../components/computing-and-communications/waveshare-ax210/component.xml" uid="uid://jhtq66yomg4mccx5low6pm7hy4" position="0.055 0.075 0.0344"/>
+  <attachment id="caster_mount" label="Rear caster mount" a="frame.solid:chassis" b="rear_caster.solid:plate" frame_a="-0.182 0 -0.0325" frame_b="0 0 0.003" collide="false"/>
+  <attachment id="left_drive_mount" label="Left motor mount" a="frame.solid:chassis" b="left_drive.solid:stator" frame_a="0.145 0.15 -0.03965" rotation_a="-0.707106781187 0 0 0.707106781187" collide="false" geometry_b="24c39d921914b99eea0dd413c3221f86bf9a602067ed2ce12aa7a29de5055086"/>
+  <attachment id="right_drive_mount" label="Right motor mount" a="frame.solid:chassis" b="right_drive.solid:stator" frame_a="0.145 -0.15 -0.03965" rotation_a="0.707106781187 0 0 0.707106781187" collide="false" geometry_b="24c39d921914b99eea0dd413c3221f86bf9a602067ed2ce12aa7a29de5055086"/>
+  <attachment id="battery_mount" label="Battery mount" a="frame.solid:chassis" b="battery.solid:housing" frame_a="-0.105 0 0.062" collide="false" geometry_b="f82e0e71c44485222cc296f824708dd94a89698e808e225b00e3240dac720d63"/>
+  <attachment id="jetson_mount" label="Jetson mount" a="frame.solid:chassis" b="jetson.solid:housing" frame_a="0.055 0 0.0344" collide="false" geometry_b="d7b88f8312c9ab8a963256db23dcf5bb26b5579788bcc9f01863320cc3753088"/>
+  <attachment id="camera_mount" label="Camera mount" a="frame.solid:chassis" b="camera.hardware.solid:housing" frame_a="0.23 0 0.0465" rotation_a="0 0 -0.707106781187 0.707106781187" collide="false" geometry_b="058a7416db574f464499355afb11cc28ab2dfbc7aec8b1b81ecbbd2fe88a966f"/>
+  <attachment id="imu_mount" label="IMU mount" a="frame.solid:chassis" b="imu.hardware.solid:housing" frame_a="-0.021 0 0.0344" collide="false" geometry_b="1fbc18fac5c68be68fa90e542823eb1491c4bdd7d9a45320728dc89be60728a9"/>
+  <attachment id="estop_mount" label="Emergency-stop mount" a="frame.solid:chassis" b="estop.solid:base" frame_a="-0.195 0 0.049" collide="false" geometry_b="7ad59b1664d2b369652f191c87cf9f8e663354c1b316c9f46f0b57f50877a709"/>
+  <attachment id="rs485_mount" label="RS485 adapter mount" a="frame.solid:chassis" b="rs485.solid:housing" frame_a="0.06 -0.08 0.0395" collide="false" geometry_b="4f1c716cafe4002bd634c7265c75e1c182ca18a366d6ec13ae4c6e7446e6affc"/>
+  <attachment id="monitor_mount" label="Power monitor mount" a="frame.solid:chassis" b="monitor.geometry.solid:housing" frame_a="-0.04 0.075 0.0344" collide="false" geometry_b="4ea4c192a171798db60949ddcb7d60aa843a195376e5c69c3443efab9f853d20"/>
+  <attachment id="buck_5v_mount" label="5 V regulator mount" a="frame.solid:chassis" b="buck_5v.geometry.solid:housing" frame_a="-0.07 -0.075 0.0344" collide="false" geometry_b="01b51a35b0739ae2167cd18653b16c1d86d039482d47748fb529912183c89c0c"/>
+  <attachment id="wifi_mount" label="Wi-Fi module mount" a="frame.solid:chassis" b="wifi.geometry.solid:housing" frame_a="0.055 0.075 0.0344" collide="false" geometry_b="cf43fc33da6f2cd9b314e523b079fc1929a85f2007726b3dd06968711491fefb"/>
+  <wire id="adapter_usb" from="jetson.usb" to="rs485.usb"/>
+  <wire id="camera_usb" from="jetson.usb_2" to="camera/hardware.usb"/>
+  <wire id="left_bus" from="rs485.bus" to="left_drive.bus"/>
+  <wire id="right_bus" from="rs485.bus" to="right_drive.bus"/>
+  <behavior id="odometry" path="../../../behaviors/differential-drive/odometry/behavior.xml">
+    <setting name="wheel_radius" measure="cylinder_radius" solid="left_drive.solid:wheel" region="Rubber tread"/>
+    <setting name="track_width" measure="cylinder_center_distance" a="left_drive.solid:wheel" a_region="Rubber tread" b="right_drive.solid:wheel" b_region="Rubber tread"/>
+    <setting name="maximum_wheel_speed" value="20.94395102393195"/>
+  </behavior>
+  <connection id="read_left_odometry" from="left_drive.encoder.state" to="odometry.left.state"/>
+  <connection id="read_right_odometry" from="right_drive.encoder.state" to="odometry.right.state"/>
+  <behavior id="depth_obstacle" path="../../../behaviors/depth-obstacle/behavior.xml">
+    <setting name="near_distance" value="0.48"/>
+    <setting name="minimum_valid_samples" value="4"/>
+    <setting name="maximum_sample_age_ns" value="102000000"/>
+  </behavior>
+  <connection id="camera_depth" from="camera/hardware.depth.frame" to="depth_obstacle.depth.frame"/>
+  <behavior id="mission" path="../../../behaviors/differential-drive/depth-guided/behavior.xml"/>
+  <behavior id="motion" path="../../../behaviors/differential-drive/motion/behavior.xml">
+    <setting name="wheel_radius" measure="cylinder_radius" solid="left_drive.solid:wheel" region="Rubber tread"/>
+    <setting name="track_width" measure="cylinder_center_distance" a="left_drive.solid:wheel" a_region="Rubber tread" b="right_drive.solid:wheel" b_region="Rubber tread"/>
+    <setting name="maximum_wheel_speed" value="20.94395102393195"/>
+  </behavior>
+  <connection id="observe_clearance" from="depth_obstacle.obstacle" to="mission.obstacle"/>
+  <connection id="drive_motion" from="mission.drive" to="motion.drive"/>
+  <connection id="drive_left" from="motion.left.velocity" to="left_drive.motor.velocity"/>
+  <connection id="drive_right" from="motion.right.velocity" to="right_drive.motor.velocity"/>
+  <controller>
+    <export_port port="drive_request" target="mission.request"/>
+    <export_port port="drive_status" target="mission.status"/>
+    <export_port port="obstacle" target="depth_obstacle.obstacle"/>
+    <export_port port="odometry" target="odometry.estimate"/>
+    <export_port port="left_motor.encoder" target="left_drive.encoder.state"/>
+    <export_port port="right_motor.encoder" target="right_drive.encoder.state"/>
+  </controller>
+</system>

@@ -1,0 +1,14 @@
+<component schema="1" version="0.1.0" uid="uid://wcucqx3uy5gclm7mn6xh5oymte" name="45 mm passive swivel caster" category="Motion &amp; Mechanics" tags="caster, swivel, wheel, passive, rover">
+  <physical_material id="steel" name="Estimated formed steel" density="7850" friction="0.5" provenance="Generic caster geometry and steel properties for concept simulation."/>
+  <physical_material id="rubber" name="Estimated caster tread" density="1100" friction="0.85" provenance="Generic dry tread properties for concept simulation."/>
+  <solid id="plate" label="Mounting plate" geometry="box" size="0.040 0.036 0.006" physical_material="steel" color="0.49 0.54 0.59 1"/>
+  <solid id="crown" label="Swivel bracket" geometry="box" size="0.040 0.029 0.004" position="-0.011 0 -0.006" physical_material="steel" color="0.38 0.43 0.48 1"/>
+  <solid id="left_cheek" label="Left fork cheek" geometry="box" size="0.019 0.004 0.031" position="-0.018 0.0125 -0.0215" physical_material="steel" color="0.38 0.43 0.48 1"/>
+  <solid id="right_cheek" label="Right fork cheek" geometry="box" size="0.019 0.004 0.031" position="-0.018 -0.0125 -0.0215" physical_material="steel" color="0.38 0.43 0.48 1"/>
+  <solid id="wheel" label="Caster wheel" geometry="cylinder" radius="0.0225" length="0.018" position="-0.018 0 -0.032" rotation="-0.707106781187 0 0 0.707106781187" mass="0.14" center="0 0 0" inertia="0.000016 0.000016 0.000025 0 0 0" rolling_resistance_m="0.0007" physical_material="rubber" color="0.24 0.27 0.30 1"/>
+  <joint id="swivel" label="Vertical swivel" kind="rotational" a="plate" b="crown" frame_a="0 0 -0.003" frame_b="0.011 0 0.003" axis="0 0 1" collide="false"/>
+  <joint id="left_fork_mount" label="Left fork mount" kind="fixed" a="crown" b="left_cheek" frame_a="-0.007 0.0125 -0.0155" collide="false"/>
+  <joint id="right_fork_mount" label="Right fork mount" kind="fixed" a="crown" b="right_cheek" frame_a="-0.007 -0.0125 -0.0155" collide="false"/>
+  <joint id="axle" label="Free wheel axle" kind="rotational" a="crown" b="wheel" frame_a="-0.007 0 -0.026" rotation_a="-0.707106781187 0 0 0.707106781187" axis="0 0 1" collide="false"/>
+  <primary body="plate"/>
+</component>

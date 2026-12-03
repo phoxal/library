@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://ma4j4koqxfbv5kntnw3k6rp2gm" from-uid="uid://mwcopqgf6zg75lya6x42awsgb4" from-version="0.1.0" name="Depth trial barrier">
+  <physical_material id="surface" name="Barrier surface" density="600" friction="0.7" restitution="0"/>
+  <solid id="panel" label="Barrier" geometry="box" size="0.08 1.0 0.48" color="0.75 0.46 0.16 1" physical_material="surface"/>
+  <primary body="panel"/>
+</component>

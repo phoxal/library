@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://bmf62l27rvgujgevkgmpj5otre" name="Perception bench instruments hardware">
+  <physical_material id="aluminum" name="Anodized aluminum rail" density="2700" friction="0.5" provenance="Nominal rail construction from the bench CAD. Exact alloy, finish and contact coefficients are assumed."/>
+  <solid id="rail" physical_material="aluminum" label="Instrument rail and adjustable brackets" geometry="glb" asset="assets/support.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="1.7" center="0 0 0" inertia="0.11 0.0024 0.112 0 0 0" color="1 1 1 1"/>
+  <primary body="rail"/>
+  <battery id="usb" label="5 V regulated bench supply" body="rail" capacity_j="1000" initial_j="1000" max_w="10" voltage="5"/>
+</component>

@@ -1,0 +1,12 @@
+<system schema="1" version="0.1.0" uid="uid://jgcchqwfgnzw4dks4szqqt33m4" name="UR5e with Electric Gripper" category="Robots" tags="UR5e, tool, electric">
+  <include id="arm" ownership="external" path="../../../components/robots/ur5e/component.xml" uid="uid://tqcav7qrwbd5fcvoujoyytlidu"/>
+  <include id="gripper" ownership="external" path="../../../components/end-effectors/electric-gripper/component.xml" uid="uid://2i5te7vqx4u77rbnin4cmswz3u" position="-0.4919 -0.1333 0.4879" rotation="0.707106781187 0.707106781187 0 0"/>
+  <primary child="arm"/>
+  <host component="arm" computing="controller"/>
+  <attachment id="tool_mount" a="arm.solid:wrist_3" b="gripper.solid:palm" collide="false" geometry_a="5058406fe3f1f5828813b5041dfefa842d5499e1f3f96f74a079b9d3eb1c0d1d" frame_b="0 0 -0.02"/>
+  <controller>
+    <export_port port="motion" target="arm.motion"/>
+    <export_port port="target" target="arm.target"/>
+    <export_port port="grip" target="gripper.grip"/>
+  </controller>
+</system>

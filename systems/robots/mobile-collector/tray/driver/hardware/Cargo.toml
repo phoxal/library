@@ -1,0 +1,8 @@
+[package]
+name = "phoxal-mobile-collector-tray-hardware"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+phoxal-mobile-collector-tray = { path = ".." }

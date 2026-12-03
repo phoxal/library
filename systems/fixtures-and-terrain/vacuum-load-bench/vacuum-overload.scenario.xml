@@ -1,0 +1,8 @@
+<scenario schema="1" version="0.1.0" uid="uid://dor34zhbdm33v5k3lton7v7we4" name="Vacuum load limit">
+  <template path="fixtures/steel-load.scene.xml" uid="uid://p33g3jtmjnlzrznvnrnkdd64sm"/>
+  <include id="rig" label="Fixed vacuum rig" ownership="owned" uid="uid://ndzxcdg7cywxw53skf3rjtfuea" path="system.xml" placement="fixed"><anchor endpoint="primary"/></include>
+  <spawn_template id="support_plate" path="fixtures/support-plate.component.xml" uid="uid://alsfllz6ffxqzuogp5thzvkoji"/>
+  <program id="overload" manifest="tests/overload/Cargo.toml" timeout_ns="1700000000"/>
+  <connection id="command_vacuum" from="scenario.vacuum.set" to="rig.vacuum.set"/>
+  <connection id="observe_grip" from="rig.vacuum.grip" to="scenario.vacuum.grip"/>
+</scenario>

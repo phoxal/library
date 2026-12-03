@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://42n5ftsknzegvlgdcgreudm3kq" name="ST VL53L5CX multizone ToF breakout" category="Sensing" tags="vl53l5cx, Sensor">
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="ST VL53L5CX multizone ToF breakout" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.005" center="0 0 0" inertia="1.57083333333e-7 2.27083333333e-7 3.70833333333e-7 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <camera id="zones" label="8x8 ToF-zone depth proxy" body="housing" position="0 0 0.0035" format="depth" width="8" height="8" intrinsics="9.4 9.4 4 4" min_m="0.02" max_m="4" period_ns="68000000" freshness_ns="204000000" power_w="0.12"/>
+</component>

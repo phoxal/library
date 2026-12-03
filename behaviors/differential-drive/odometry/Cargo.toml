@@ -1,0 +1,10 @@
+[package]
+name = "phoxal-differential-odometry"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+phoxal = { version = "=1.0.0-alpha.1", default-features = false }
+phoxal-differential-api = { path = "../drive-api" }
+libm = "0.2"

@@ -1,0 +1,8 @@
+<scenario schema="1" version="0.1.0" uid="uid://pnjcmv3npnagbarvad6z6jiub4" name="Narrow obstacle">
+  <template path="fixtures/narrow-obstacle.scene.xml" uid="uid://hayzq2y4z5d5djtycjhqquspsi"/>
+  <include id="robot" label="Robot V1" ownership="owned" path="system.xml" uid="uid://5kxlp5nn345u4vx2izkwd6wbve" position="0 0 0.09" placement="free"/>
+  <program id="visible_obstacle" manifest="tests/visible_obstacle/Cargo.toml" timeout_ns="1200000000"/>
+  <connection id="request" from="scenario.request" to="robot.drive_request"/>
+  <connection id="obstacle" from="robot.obstacle" to="scenario.obstacle"/>
+  <connection id="status" from="robot.drive_status" to="scenario.status"/>
+</scenario>

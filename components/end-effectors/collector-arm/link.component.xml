@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://ptc47k2pwksxrm7afpy6nlgfqm" name="Collector link">
+  <physical_material id="polymer" name="Printed polymer" density="1240" friction="0.45" restitution="0"/>
+  <solid id="bar" label="Shoulder link" geometry="box" size="0.156 0.027 0.014" color="0.19 0.53 0.58 1" physical_material="polymer"/>
+  <primary body="bar"/>
+</component>

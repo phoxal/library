@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://2uuk3cnjqnb3xkqkhxaavws76a" name="Rigid Egg" category="Fixtures &amp; Terrain" tags="fragile prop, rigid contact">
+  <physical_material id="surface" name="Eggshell contact" density="1000" friction="0.75" restitution="0" provenance="Density is effective for the whole egg. Friction describes the shell of the illustrative grasp target."/>
+  <solid id="egg" geometry="capsule" radius="0.022" length="0.058" mass="0.057" center="0 0 0" inertia="0.000015 0.000015 0.00001 0 0 0" color="0.88 0.69 0.49 1" physical_material="surface"/>
+  <primary body="egg" />
+</component>

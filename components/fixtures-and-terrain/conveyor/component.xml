@@ -1,0 +1,8 @@
+<component schema="1" version="0.1.0" uid="uid://gsc5qv76gng5lel623r5acvvvu" name="Conveyor Fixture" category="Fixtures &amp; Terrain" tags="conveyor, static, packaging">
+  <physical_material id="surface" name="Polymer conveyor belting" density="700" friction="0.7" restitution="0" provenance="Effective belt density and dry contact from the illustrative conveyor fixture."/>
+  <physical_material id="surface_2" name="Polymer support block" density="950" friction="0.7" restitution="0" provenance="Illustrative light polymer support in the fixture model."/>
+  <solid id="belt" label="Belt surface" geometry="box" size="0.78 0.27 0.04" color="0.17 0.19 0.21 1" physical_material="surface"/>
+  <solid id="support" geometry="box" size="0.60 0.18 0.10" position="0 0 -0.07" color="0.41 0.44 0.46 1" physical_material="surface_2"/>
+  <joint id="bed" kind="fixed" a="support" b="belt" frame_a="0 0 0.07"/>
+  <primary body="support"/>
+</component>

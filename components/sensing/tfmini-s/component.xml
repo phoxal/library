@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://aps445m4ibcqppw5n4xbd6ija4" name="Benewake TFmini-S" category="Sensing" tags="LiDAR, distance, time of flight, 5 V, Range sensor">
+  <include id="hardware" ownership="owned" path="hardware.component.xml"/>
+  <primary child="hardware"/>
+</component>

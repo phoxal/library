@@ -1,0 +1,11 @@
+<component schema="1" version="0.1.0" uid="uid://szkakircj64zqagfpnvpirwdry" name="NVIDIA Jetson Orin Nano 8GB Developer Kit" category="Computing &amp; Communications" tags="jetson orin nano, Controller">
+  <procurement kind="purchased" manufacturer="NVIDIA" product_url="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html"/>
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="NVIDIA Jetson Orin Nano 8GB Developer Kit" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.175" center="0 0 0" inertia="0.0000974458333333 0.000152264583333 0.000236847916667 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <computing id="host" label="Jetson Host" body="housing" profile="phoxal.virtual.v1" os="linux" arch="aarch64" environment="jetson-linux" rust_target="aarch64-unknown-linux-gnu"/>
+  <interface id="usb" kind="usb" role="host" host="host"/>
+  <interface id="usb_2" kind="usb" role="host" host="host"/>
+  <interface id="usb_3" kind="usb" role="host" host="host"/>
+  <interface id="usb_4" kind="usb" role="host" host="host"/>
+</component>

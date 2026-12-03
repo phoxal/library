@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://nj5n4l2kfwmhyu4kne4lo6fnkq" name="Flat test puck">
+  <physical_material id="surface" name="Test polymer" density="1200" friction="0.55" restitution="0"/>
+  <solid id="puck" label="Flat test puck" geometry="cylinder" radius="0.022" length="0.042" color="0.96 0.45 0.16 1" physical_material="surface"/>
+  <primary body="puck"/>
+</component>

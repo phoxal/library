@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://mapebut3nvhc3ea3zpwtukumnm" name="Matte optical reference panel" category="Fixtures &amp; Terrain" tags="calibration, camera, LiDAR, target, Calibration fixture">
+  <physical_material id="card" name="Matte paper card" density="700" friction="0.5" provenance="The reference front uses matte card. The aluminum carrier and rear blocks are included in manual mass. Contact coefficients are illustrative."/>
+  <solid id="panel" physical_material="card" label="Matte front plate and aluminum carrier" geometry="glb" asset="assets/optical-test-target.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="3.6" center="0 0 0" inertia="0.49 0.13 0.36 0 0 0" color="1 1 1 1"/>
+  <primary body="panel"/>
+</component>

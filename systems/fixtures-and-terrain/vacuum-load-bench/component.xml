@@ -1,0 +1,8 @@
+<component schema="1" version="0.1.0" uid="uid://jg3jh52dhcec233omuqkv7yxuy" name="Vacuum load stand">
+  <physical_material id="steel" name="Painted steel" density="7850" friction="0.55" restitution="0"/>
+  <solid id="column" label="Bench column" geometry="box" size="0.12 0.12 0.9283" position="0.43 0 0.46415" color="0.32 0.38 0.42 1" physical_material="steel"/>
+  <solid id="crossbar" label="Crossbar" geometry="box" size="0.50 0.09 0.045" position="0.22 0 0.9508" color="0.32 0.38 0.42 1" physical_material="steel"/>
+  <primary body="column"/>
+  <joint id="fixed_crossbar" label="Crossbar mount" a="column" b="crossbar" kind="fixed" frame_a="-0.21 0 0.48665"/>
+  <computing id="controller" label="Bench Host" body="column" profile="phoxal.virtual.v1"/>
+</component>

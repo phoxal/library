@@ -1,0 +1,7 @@
+<component schema="1" version="0.1.0" uid="uid://qtp5wu72unh5gylqedspn45n5y" name="Bench risers">
+  <physical_material id="steel" name="Painted steel" density="7850" friction="0.55" restitution="0"/>
+  <solid id="arm_riser" label="Arm riser" geometry="box" size="0.25 0.25 0.70" position="0 0 0.35" color="0.32 0.38 0.42 1" physical_material="steel"/>
+  <solid id="table_riser" label="Workbench riser" geometry="box" size="0.18 0.18 0.30" position="-0.58 -0.14 0.15" color="0.32 0.38 0.42 1" physical_material="steel"/>
+  <primary body="arm_riser"/>
+  <joint id="fixed_risers" a="arm_riser" b="table_riser" kind="fixed" frame_a="-0.58 -0.14 -0.20"/>
+</component>

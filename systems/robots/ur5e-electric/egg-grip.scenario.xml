@@ -1,0 +1,10 @@
+<scenario schema="1" version="0.1.0" uid="uid://ntfw6husb2adck5iv6fgrirbpq" name="Grip and lift a rigid egg">
+  <template path="fixtures/environment.scene.xml" uid="uid://5bv5zlljk5ohfeunrk3ugptxfy"/>
+  <include id="cell" ownership="owned" uid="uid://jgcchqwfgnzw4dks4szqqt33m4" path="system.xml" position="0 0 0.7" placement="fixed">
+    <anchor endpoint="primary"/>
+  </include>
+
+  <program id="grip_and_lift" manifest="tests/grip_and_lift/Cargo.toml" timeout_ns="4000000000"/>
+  <connection id="command_arm" from="scenario.motion" to="cell.motion"/>
+  <connection id="command_gripper" from="scenario.grip" to="cell.grip"/>
+</scenario>

@@ -1,0 +1,12 @@
+[package]
+name = "phoxal-mobile-collector-transfer-scenario"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+libm = "0.2"
+phoxal = { version = "=1.0.0-alpha.1", default-features = false }
+phoxal-depth-obstacle = { path = "../../../../../behaviors/depth-obstacle" }
+phoxal-collector-collection = { path = "../../behaviors/collection" }
+phoxal-depth-guided-drive = { path = "../../../../../behaviors/differential-drive/depth-guided" }

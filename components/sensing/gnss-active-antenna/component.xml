@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://vpeu4pcvcjcfxmsdyhft4oy244" name="Multiband active GNSS antenna puck" category="Sensing" tags="gnss active antenna, Sensor accessory">
+  <physical_material id="polymer" name="Polymer enclosure" density="1150" friction="0.55" provenance="Assumed ABS or PC, not material-tested."/>
+  <solid id="housing" label="Multiband active GNSS antenna puck" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="polymer" mass="0.12" center="0 0 0" inertia="0.00008009 0.00008009 0.0001445 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+</component>

@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://57eotxasngg5qfvcpfx7qi6tnm" name="Luxonis OAK-D Lite AF" category="Sensing" tags="oak d lite af, Sensor">
+  <include id="hardware" ownership="owned" path="hardware.component.xml"/>
+  <primary child="hardware"/>
+</component>

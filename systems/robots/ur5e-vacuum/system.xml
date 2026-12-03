@@ -1,0 +1,13 @@
+<system schema="1" version="0.1.0" uid="uid://4icfo23ik4turuo5ugsj5isu7a" name="UR5e with Vacuum Gripper" category="Robots" tags="UR5e, tool, vacuum">
+  <include id="arm" label="UR5e arm" ownership="external" path="../../../components/robots/ur5e/component.xml" uid="uid://tqcav7qrwbd5fcvoujoyytlidu"/>
+  <include id="gripper" label="Vacuum tool" ownership="external" path="../../../components/end-effectors/vacuum-gripper/component.xml" uid="uid://54jxjyxz4dhese5p3y3cfbbyje" position="-0.4919 -0.1333 0.4879" rotation="0.707106781187 0.707106781187 0 0"/>
+  <primary child="arm"/>
+  <host component="arm" computing="controller"/>
+  <attachment id="tool_mount" label="Flange mount" a="arm.solid:wrist_3" b="gripper.solid:tool" collide="false" geometry_a="5058406fe3f1f5828813b5041dfefa842d5499e1f3f96f74a079b9d3eb1c0d1d" frame_b="0 0 -0.0225"/>
+  <controller>
+    <export_port port="motion" target="arm.motion"/>
+    <export_port port="target" target="arm.target"/>
+    <export_port port="vacuum.set" target="gripper.vacuum.set"/>
+    <export_port port="vacuum.grip" target="gripper.vacuum.grip"/>
+  </controller>
+</system>

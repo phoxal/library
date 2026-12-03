@@ -1,0 +1,6 @@
+<scene schema="1" version="0.1.0" uid="uid://b7dqbohzt5dixeqck4r2vzd7pu" name="Edge post">
+  <environment ground="true" gravity="0 0 -9.80665" step_ns="1000000"/>
+  <include id="post" label="Thin obstacle" ownership="owned" path="depth-post.component.xml" uid="uid://js244jbff5hylilo3cbwezprgq" position="0.705 -0.160 0.10" placement="fixed">
+    <anchor endpoint="primary"/>
+  </include>
+</scene>

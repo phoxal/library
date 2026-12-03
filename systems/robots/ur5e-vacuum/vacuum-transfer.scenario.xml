@@ -1,0 +1,8 @@
+<scenario schema="1" version="0.1.0" uid="uid://3jh2jkjl4746t4oacyjcrrxaz4" name="Vacuum pick and transfer">
+  <template path="fixtures/environment.scene.xml" uid="uid://k4psrj33c7467aqxlpal45cv34"/>
+  <include id="cell" label="UR5e with vacuum tool" ownership="owned" uid="uid://4icfo23ik4turuo5ugsj5isu7a" path="system.xml" position="0 0 0.7" placement="fixed"><anchor endpoint="primary"/></include>
+  <program id="transfer" manifest="tests/transfer/Cargo.toml" timeout_ns="7500000000"/>
+  <connection id="command_arm" from="scenario.motion" to="cell.motion"/>
+  <connection id="command_vacuum" from="scenario.vacuum.set" to="cell.vacuum.set"/>
+  <connection id="observe_grip" from="cell.vacuum.grip" to="scenario.vacuum.grip"/>
+</scenario>

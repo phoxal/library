@@ -1,0 +1,9 @@
+<scenario schema="1" version="0.1.0" uid="uid://mwgu76c6lzesnbfobs76cy46sq" name="Robot V1 · Depth-guided stop">
+  <template path="fixtures/obstacle-stop.scene.xml" uid="uid://odbrg7exfndx7hitvtsewp2tm4"/>
+  <include id="robot" label="Robot V1" ownership="owned" path="system.xml" uid="uid://5kxlp5nn345u4vx2izkwd6wbve" position="0 0 0.09" placement="free"/>
+  <program id="depth_stop" manifest="tests/depth_stop/Cargo.toml" timeout_ns="2000000000"/>
+  <connection id="obstacle" from="robot.obstacle" to="scenario.obstacle"/>
+  <connection id="odometry" from="robot.odometry" to="scenario.odometry"/>
+  <connection id="request" from="scenario.request" to="robot.drive_request"/>
+  <connection id="status" from="robot.drive_status" to="scenario.status"/>
+</scenario>

@@ -1,0 +1,9 @@
+<component schema="1" version="0.1.0" uid="uid://jjyboyvc4likyag2shrb3em4vy" name="Waveshare USB to RS485 adapter" category="Computing &amp; Communications" tags="waveshare usb rs485">
+  <procurement kind="purchased" manufacturer="Waveshare" part_number="17286" product_url="https://www.waveshare.com/usb-to-rs485.htm"/>
+  <physical_material id="polymer" name="Polymer enclosure" density="1150" friction="0.55" provenance="Assumed ABS or PC, not material-tested."/>
+  <solid id="housing" label="Waveshare USB to RS485 adapter" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="polymer" mass="0.03" center="0 0 0" inertia="0.0000019325 0.000018785 0.0000192725 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <interface id="usb" kind="usb" role="device"/>
+  <interface id="bus" kind="rs485"/>
+  <interface_route id="serial_bridge" from="usb" to="bus"/>
+</component>

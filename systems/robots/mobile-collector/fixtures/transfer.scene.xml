@@ -1,0 +1,10 @@
+<scene schema="1" version="0.1.0" uid="uid://zt3vxvo67nhlpai4jhr5dq3kn4" name="Pickup and delivery station">
+  <environment ground="true" gravity="0 0 -9.80665" step_ns="1000000"/>
+  <include id="station" label="Pickup station" ownership="owned" path="pickup-station.component.xml" uid="uid://oww23tqnkna7pclh6rfl4rrc3y" position="0.035 0.256 0" placement="fixed">
+    <anchor endpoint="primary"/>
+  </include>
+  <include id="barrier" label="Depth stop barrier" ownership="owned" path="barrier.component.xml" uid="uid://ma4j4koqxfbv5kntnw3k6rp2gm" position="0.90 0.24 0.24" placement="fixed">
+    <anchor endpoint="primary"/>
+  </include>
+  <include id="payload" label="Pickup puck" ownership="owned" path="payload.component.xml" uid="uid://52fbg6yigbhwrbxytnoghs5voi" position="0.035 0.256 0.1372"/>
+</scene>

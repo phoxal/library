@@ -1,0 +1,10 @@
+<scenario schema="1" version="0.1.0" uid="uid://ocucpwbypbcgpnq5gvfvtelfd4" name="Collect and deliver">
+  <template path="fixtures/transfer.scene.xml" uid="uid://zt3vxvo67nhlpai4jhr5dq3kn4"/>
+  <include id="robot" label="Mobile collector" path="system.xml" ownership="owned" uid="uid://phnrkn5cqzfpdoqbgqqilbgx7m" position="0 0 0.09" placement="free"/>
+  <program id="transfer" manifest="tests/transfer/Cargo.toml" timeout_ns="16000000000"/>
+  <connection id="collect" from="scenario.collect" to="robot.collect"/>
+  <connection id="collection_status" from="robot.collection_status" to="scenario.status"/>
+  <connection id="obstacle" from="robot.obstacle" to="scenario.obstacle"/>
+  <connection id="drive_status" from="robot.drive_status" to="scenario.drive_status"/>
+  <connection id="vacuum_state" from="robot.vacuum.grip" to="scenario.vacuum_grip"/>
+</scenario>

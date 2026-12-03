@@ -1,0 +1,10 @@
+<component schema="1" version="0.1.0" uid="uid://turic37eztpff6jgcv6o5ajc2i" name="20W IP65 white work floodlight" category="Lighting &amp; Indicators" tags="worklight 20w, Illumination">
+  <physical_material id="aluminum" name="Aluminum housing" density="2700" friction="0.50" provenance="Estimated alloy, finish and contact coefficient."/>
+  <solid id="housing" label="20W IP65 white work floodlight" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="aluminum" mass="0.34" center="0 0 0" inertia="0.000263216666667 0.000550601666667 0.000423441666667 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <light id="illumination" label="White flood beam" body="housing" model="indicator" position="0 0.019 0" rotation="-0.707106781187 0 0 0.707106781187" color="1 1 1" power_w="20" peak_cd="900" half_intensity_deg="35" range_m="15" emitter_radius_m="0.03"/>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="2000000"/>
+  <simulation>
+    <map_light port="light.set" targets="illumination" delivery="continuous"/>
+  </simulation>
+</component>

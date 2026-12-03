@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://cr2ntmidivavff7ipkfp5jpgqe" name="ArduSimple simpleRTK2B ZED-F9P GNSS" category="Sensing" tags="zed f9p rtk, Sensor">
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="ArduSimple simpleRTK2B ZED-F9P GNSS" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.04" center="0 0 0" inertia="0.0000160107213333 0.00000981718533333 0.00002516124 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+</component>

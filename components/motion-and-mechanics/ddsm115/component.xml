@@ -1,0 +1,30 @@
+<component schema="1" version="0.1.0" uid="uid://ay63ydpgdvhy5in3z5g2cqyycq" name="Waveshare DDSM115" category="Motion &amp; Mechanics" tags="wheel, hub motor, direct drive, encoder, Actuator">
+  <procurement kind="purchased" manufacturer="Waveshare" part_number="DDSM115" product_url="https://www.waveshare.com/ddsm115.htm"/>
+  <physical_material id="rubber" name="Tread rubber" density="1100" friction="1.1" provenance="Estimated elastomer and dry-contact behavior. Confirm the tire compound and friction on hardware."/>
+  <physical_material id="aluminum" name="Aluminum alloy cover" density="2700" friction="0.5" provenance="Estimated alloy and surface finish from the machined cover appearance."/>
+  <physical_material id="steel" name="Steel mounting hub" density="7850" friction="0.55" provenance="Estimated steel-dominant flange and housing contact. Fasteners, grommet and internals are included in the manual mass."/>
+  <solid id="stator" label="Stationary hub" geometry="glb" asset="assets/stator.glb" scale="0.001" up="+Y" forward="+X" collider="convex" physical_material="steel" mass="0.245" center="0 0 0.020" inertia="0.000066 0.000066 0.000054 0 0 0" color="1 1 1 1"/>
+  <solid id="wheel" label="Rotor and tire" geometry="glb" asset="assets/wheel.glb" scale="0.001" up="+Y" forward="+X" collider="cylinders" physical_material="aluminum" mass="0.520" center="0 0 0.037" inertia="0.00052 0.00052 0.00087 0 0 0" color="1 1 1 1">
+    <collision_cylinder region="Inner rubber shoulder" radius="0.046" min_z="0.015" max_z="0.022" physical_material="rubber"/>
+    <collision_cylinder region="Rubber tread" radius="0.05035" min_z="0.022" max_z="0.051" physical_material="rubber"/>
+    <collision_cylinder region="Outer rubber shoulder" radius="0.046" min_z="0.051" max_z="0.058" physical_material="rubber"/>
+    <collision_cylinder region="Metal cover shoulder" radius="0.0215" min_z="0.058" max_z="0.0617"/>
+    <collision_cylinder region="Metal cover face" radius="0.0169" min_z="0.0617" max_z="0.0655"/>
+  </solid>
+  <joint id="axle" label="Wheel rotation" kind="rotational" a="stator" b="wheel" axis="0 0 1" collide="false">
+    <actuation stall_loss_w="44.1" max_torque="2" max_speed="20.94395102393195" idle_w="4.5" max_w="48.6">
+      <servo velocity_gain="0.36" position_gain="1" integral_gain="0.001" integral_effort_limit="0.08"/>
+      <motor_response stall_effort="2" no_load_speed="20.94395102393195" rated_speed="12.042771838760874" rated_effort="0.96"/>
+    </actuation>
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.0015339807878856412" power_w="0.06"/>
+  </joint>
+  <primary body="stator"/>
+  <interface id="bus" kind="rs485"/>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="1000000">
+    <hardware_requirement id="serial" interface="bus" kind="rs485"/>
+  </driver>
+  <simulation>
+    <custom_port port="motor.velocity"/>
+    <custom_port port="encoder.state"/>
+  </simulation>
+</component>

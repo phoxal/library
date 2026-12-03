@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://yizdk2ho3bebveni3me6m47v5u" name="Pololu D24V90F5 5V 9A buck">
+  <procurement kind="purchased" manufacturer="Pololu" part_number="D24V90F5" product_url="https://www.pololu.com/product/2866"/>
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="Pololu D24V90F5 5V 9A buck" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.0048" center="0 0 0" inertia="1.8794e-7 6.82448e-7 8.2418e-7 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+</component>

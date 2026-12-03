@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://mdeldhfnzrd2jorvvybgifscti" name="RealSense D435" category="Sensing" tags="camera, depth, RGB, active stereo, USB, RGB-D camera">
+  <include id="hardware" ownership="owned" path="hardware.component.xml"/>
+  <primary child="hardware"/>
+</component>

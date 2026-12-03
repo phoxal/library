@@ -1,0 +1,35 @@
+[package]
+name = "phoxal-oak-d-lite-hardware"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata.phoxal.hardware]
+provider = "Hardware"
+
+[dependencies]
+phoxal = { workspace = true, features = ["std"] }
+phoxal-oak-d-lite = { path = ".." }
+
+[package.metadata.phoxal.requirements.apt]
+build = ["cmake", "ninja-build", "g++", "libusb-1.0-0-dev", "patch"]
+runtime = ["libusb-1.0-0", "libstdc++6"]
+
+[package.metadata.phoxal.requirements.native-inputs]
+"depthai.tar.gz" = { url = "https://github.com/luxonis/depthai-core/archive/bd34eb5637640f23250170acc37f08ef11fc2c5f.tar.gz", sha256 = "049ac2aa3db7815202fd7323388de4837c7c291f2aab93264cafd60dec2d04ef", bytes = 348856 }
+"depthai-shared.tar.gz" = { url = "https://github.com/luxonis/depthai-shared/archive/35abc45afe04a1c8e71b9ede081c1ddd4ca786ab.tar.gz", sha256 = "7ba28d4864d0e3eea0b2565024eba79611f9b5d5cd7bfb76e647dc5140e00c50", bytes = 73343 }
+"bootloader-shared.tar.gz" = { url = "https://github.com/luxonis/depthai-bootloader-shared/archive/b287ecbacd3b0c963b5dfcf95767123b0c143b57.tar.gz", sha256 = "2ea8262291a970dbd390fe966b04b000fbb771c591a560ae75abfdc9ce5c0d7c", bytes = 9234 }
+"xlink.tar.gz" = { url = "https://github.com/luxonis/XLink/archive/b0be8f9d9d24eac43fbe4ac9313f9afe425c6dba.tar.gz", sha256 = "55a45022ffa62593de2d4f82d7c3777cdf3d9a7e5d7299c17b7990d72b887d8b", bytes = 92761 }
+"hunter.tar.gz" = { url = "https://github.com/cpp-pm/hunter/archive/9d9242b60d5236269f894efd3ddd60a9ca83dd7f.tar.gz", sha256 = "71d28f9d82127c9747c2fdbfa1d5c09269f7946576a8af8183f522dfb6b208fd", bytes = 2744709 }
+"psimd.tar.gz" = { url = "https://github.com/Maratyszcza/psimd/archive/072586a71b55b7f8c584153d223e95687148a900.tar.gz", sha256 = "f6c4dab91ae9a03b3019e7cab0572743afd0e1b6e75b97fcca50259c737c924e", bytes = 6825 }
+"bzip2.tar.gz" = { url = "https://github.com/cpp-pm/bzip2/archive/v1.0.8-p0.tar.gz", sha256 = "980e73ea0529a680d0b3d3cb7538fab8c430ae8ffd4ab76ec250722ca603f427", bytes = 367782 }
+"fp16.tar.gz" = { url = "https://github.com/luxonis/FP16/archive/c911175d2717e562976e606c6e5f799bf40cf94e.tar.gz", sha256 = "a55319f5ebf264e6a9416f100e65a82fe58c1132b65a9977bb7c486eca5c3dfb", bytes = 71721 }
+"zlib.tar.gz" = { url = "https://github.com/luxonis/zlib/archive/refs/tags/v1.2.11-p2.tar.gz", sha256 = "280fecbe126c3248e370f7f7ec108b2e1c189210e0b963eaa6922dfa95871df5", bytes = 645604 }
+"filesystem.tar.gz" = { url = "https://github.com/luxonis/filesystem/archive/d29630953f3526b61842d937764f012503a79ec3.tar.gz", sha256 = "6f9cb9b0b9bd354e1419f34693e2de538235d06fb7b276d8958fb2042dd8959a", bytes = 212023 }
+"libarchive.tar.gz" = { url = "https://github.com/luxonis/libarchive/archive/45baa3a3e57104519e1165bcd5ac29c3bd8c9f3a.tar.gz", sha256 = "781822375b7f83a36b191eaab8c5fba6eca60e8504ddc5fbe3bcf3effd6c6368", bytes = 4873236 }
+"libnop.tar.gz" = { url = "https://github.com/luxonis/libnop/archive/ab842f51dc2eb13916dc98417c2186b78320ed10.tar.gz", sha256 = "78eac518427fea35bab867bb32297b30c5ff730b6d327b6587597e8d6ba810af", bytes = 133455 }
+"lzma.tar.gz" = { url = "https://github.com/hunter-packages/lzma/archive/v5.2.3-p4.tar.gz", sha256 = "226963d1ab31a723e199b728a324dcebdf8df2fc0acbd823776702e74710c6a9", bytes = 629405 }
+"json.tar.gz" = { url = "https://github.com/nlohmann/json/archive/v3.9.1.tar.gz", sha256 = "4cf0df69731494668bdd6460ed8cb269b68de9c19ad8c27abc24cd72605b2d5b", bytes = 6882818 }
+"spdlog.tar.gz" = { url = "https://github.com/gabime/spdlog/archive/v1.8.2.tar.gz", sha256 = "e20e6bd8f57e866eaf25a5417f0a38a116e537f1a77ac7b5409ca2b180cec0d5", bytes = 319010 }
+"depthai-device-fwp-0f6d2cc12723f414dce437d438d124f340f5789b.tar.xz" = { url = "https://artifacts.luxonis.com/artifactory/luxonis-myriad-snapshot-local/depthai-device-side/0f6d2cc12723f414dce437d438d124f340f5789b/depthai-device-fwp-0f6d2cc12723f414dce437d438d124f340f5789b.tar.xz", sha256 = "11f5666d9a12eca731f1fe05f839b833714fe0a1babb32caf9053ae04f7d801a", bytes = 7569264 }
+"depthai-bootloader-fwp-0.0.28.tar.xz" = { url = "https://artifacts.luxonis.com/artifactory/luxonis-myriad-release-local/depthai-bootloader/0.0.28/depthai-bootloader-fwp-0.0.28.tar.xz", sha256 = "e7143bbe3d012edd9d81940a0be520e81564708b7b4ec79b071d701758bb828c", bytes = 1146208 }

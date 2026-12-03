@@ -1,0 +1,8 @@
+<component schema="1" version="0.1.0" uid="uid://tpjm5kgrabb3bjxiyldeay72li" name="Workcell Table" category="Fixtures &amp; Terrain" tags="table, bench, workcell">
+  <physical_material id="surface" name="Sealed wood tabletop" density="720" friction="0.7" restitution="0" provenance="Illustrative wood density and dry work surface."/>
+  <physical_material id="surface_2" name="Aluminum pedestal" density="2800" friction="0.7" restitution="0" provenance="Illustrative alloy density and dry contact."/>
+  <solid id="top" label="Tabletop" geometry="box" size="0.8 0.8 0.04" position="0 0 0.78" color="0.44 0.36 0.28 1" physical_material="surface"/>
+  <solid id="pedestal" geometry="box" size="0.16 0.16 0.76" position="0 0 0.38" color="0.20 0.23 0.25 1" physical_material="surface_2"/>
+  <joint id="base_connection" kind="fixed" a="pedestal" b="top" frame_a="0 0 0.4"/>
+  <primary body="pedestal" />
+</component>

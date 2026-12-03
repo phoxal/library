@@ -1,0 +1,6 @@
+<scene schema="1" version="0.1.0" uid="uid://p33g3jtmjnlzrznvnrnkdd64sm" name="Vacuum load-limit bench">
+  <environment ground="true" gravity="0 0 -9.80665" step_ns="2000000"/>
+  <include id="table" label="Workbench" ownership="external" uid="uid://tpjm5kgrabb3bjxiyldeay72li" path="../../../../components/fixtures-and-terrain/table/component.xml" position="-0.12 0 0" placement="fixed"><anchor endpoint="primary"/></include>
+  <frame id="support_position" label="Temporary support position" position="0 0 0.821"/>
+  <include id="payload" label="Steel test load" ownership="owned" uid="uid://pvp3y4kiwzzyuliwkwkcphdpfi" path="steel-load.component.xml" position="0 0 0.863"/>
+</scene>

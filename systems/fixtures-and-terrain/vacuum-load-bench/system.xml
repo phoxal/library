@@ -1,0 +1,11 @@
+<system schema="1" version="0.1.0" uid="uid://ndzxcdg7cywxw53skf3rjtfuea" name="Vacuum load bench" category="Fixtures &amp; Terrain" tags="vacuum, load, test bench">
+  <include id="stand" label="Fixed stand" ownership="owned" path="component.xml"/>
+  <include id="cup" label="Vacuum tool" ownership="external" uid="uid://54jxjyxz4dhese5p3y3cfbbyje" path="../../../components/end-effectors/vacuum-gripper/component.xml" position="0 0 0.9283" rotation="0 1 0 0"/>
+  <primary child="stand"/>
+  <host component="stand" computing="controller"/>
+  <attachment id="cup_mount" label="Cup mount" a="stand.solid:crossbar" b="cup.solid:tool" frame_a="-0.22 0 -0.0225" rotation_a="0 1 0 0" frame_b="0 0 -0.0225" collide="false"/>
+  <controller>
+    <export_port port="vacuum.set" target="cup.vacuum.set"/>
+    <export_port port="vacuum.grip" target="cup.vacuum.grip"/>
+  </controller>
+</system>

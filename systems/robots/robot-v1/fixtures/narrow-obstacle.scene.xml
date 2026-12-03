@@ -1,0 +1,6 @@
+<scene schema="1" version="0.1.0" uid="uid://hayzq2y4z5d5djtycjhqquspsi" name="Thin post in the drive path">
+  <environment ground="true" gravity="0 0 -9.80665" step_ns="1000000"/>
+  <include id="post" label="Thin obstacle" ownership="owned" path="depth-post.component.xml" uid="uid://js244jbff5hylilo3cbwezprgq" position="0.705 -0.0105 0.10" placement="fixed">
+    <anchor endpoint="primary"/>
+  </include>
+</scene>

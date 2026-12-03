@@ -1,0 +1,14 @@
+<component schema="1" version="0.1.0" uid="uid://ppi2tmsoqnaypdf4coflonwfi4" name="Yellow TT 1:48 Dual-Shaft Gearmotor" category="Motion &amp; Mechanics" tags="TT, DC motor, yellow gearbox, dual shaft, Actuator">
+  <physical_material id="abs" name="ABS gearbox casing" density="1050" friction="0.5" provenance="Polymer contact represents the yellow casing. ABS and its coefficients are estimates. The steel motor can is included in the manual mass."/>
+  <physical_material id="acetal" name="Acetal output shaft" density="1410" friction="0.35" provenance="Engineering polymer assumed from the molded output geometry. Exact resin and contact coefficients are unverified."/>
+  <solid id="housing" physical_material="abs" label="Gearbox and motor can" geometry="glb" asset="assets/housing.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="0.0266" center="-0.023 0 0" inertia="0.0000018 0.000011 0.000012 0 0 0" color="1 1 1 1"/>
+  <solid id="shaft" physical_material="acetal" label="Dual output shaft" geometry="glb" asset="assets/shaft.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="0.004" center="0 0 0" inertia="0.000018 0.000018 0.000034 0 0 0" color="1 1 1 1"/>
+  <joint id="shaft_joint" label="Output rotation" kind="rotational" a="housing" b="shaft" axis="0 0 1" collide="false">
+    <actuation max_torque="0.07845" max_speed="20.943951" idle_w="0.96" max_w="9"/>
+  </joint>
+  <primary body="housing"/>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="1000000"/>
+  <simulation>
+    <custom_port port="effort"/>
+  </simulation>
+</component>

@@ -1,0 +1,7 @@
+<component schema="1" version="0.1.0" uid="uid://b7izwq4yj7a5cl2hvrfzfcxhnu" name="Makita BL1860B 18V 6Ah Battery" category="Power &amp; Safety" tags="makita bl1860b">
+  <procurement kind="purchased" manufacturer="Makita" part_number="BL1860B" product_url="https://www.makitauk.com/product/bl1860b"/>
+  <physical_material id="polymer" name="Polymer enclosure" density="1150" friction="0.55" provenance="Assumed ABS or PC, not material-tested."/>
+  <solid id="housing" label="Makita BL1860B 18V 6Ah Battery" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="polymer" mass="0.66" center="0 0 0" inertia="0.000520795 0.000913715 0.00101167 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <battery id="cell" label="18V nominal energy" body="housing" capacity_j="388800" initial_j="388800" max_w="220" voltage="18" configurable="true"/>
+</component>

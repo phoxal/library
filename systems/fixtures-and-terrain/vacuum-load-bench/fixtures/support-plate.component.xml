@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://alsfllz6ffxqzuogp5thzvkoji" name="Removable support plate">
+  <physical_material id="surface" name="Steel" density="7850" friction="0.65" restitution="0"/>
+  <solid id="plate" label="Removable support plate" geometry="box" size="0.17 0.17 0.042" color="0.62 0.57 0.23 1" physical_material="surface"/>
+  <primary body="plate"/>
+</component>

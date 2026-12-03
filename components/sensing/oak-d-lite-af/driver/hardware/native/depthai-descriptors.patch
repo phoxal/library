@@ -1,0 +1,121 @@
+diff --git a/include/depthai/device/Device.hpp b/include/depthai/device/Device.hpp
+index ec7f854..8c4661f 100644
+--- a/include/depthai/device/Device.hpp
++++ b/include/depthai/device/Device.hpp
+@@ -24,0 +25,5 @@ class Device : public DeviceBase {
++#if defined(__linux__) && !defined(__ANDROID__)
++    // Boot and open exactly one admitted RVC2 device without device discovery.
++    Device(const Pipeline& pipeline, UsbSpeed speed, XLinkConnection::OpenUsb openUsb);
++#endif
++
+diff --git a/include/depthai/device/DeviceBase.hpp b/include/depthai/device/DeviceBase.hpp
+index b371a32..73e3b50 100644
+--- a/include/depthai/device/DeviceBase.hpp
++++ b/include/depthai/device/DeviceBase.hpp
+@@ -388,0 +389,3 @@ class DeviceBase {
++#if defined(__linux__) && !defined(__ANDROID__)
++    DeviceBase(Config cfg, UsbSpeed speed, XLinkConnection::OpenUsb openUsb);
++#endif
+@@ -983,0 +987,4 @@ class DeviceBase {
++#if defined(__linux__) && !defined(__ANDROID__)
++    void init2(Config cfg, const dai::Path& pathToMvcmd, tl::optional<const Pipeline&> pipeline, XLinkConnection::OpenUsb openUsb = {});
++    bool admittedUsbOnly = false;
++#else
+@@ -984,0 +992 @@ class DeviceBase {
++#endif
+diff --git a/include/depthai/xlink/XLinkConnection.hpp b/include/depthai/xlink/XLinkConnection.hpp
+index 5d74546..a9515dd 100644
+--- a/include/depthai/xlink/XLinkConnection.hpp
++++ b/include/depthai/xlink/XLinkConnection.hpp
+@@ -6,0 +7 @@
++#include <functional>
+@@ -101,0 +103,6 @@ class XLinkConnection {
++#if defined(__linux__) && !defined(__ANDROID__)
++    // Each callback transfers the caller's ownership of one admitted usbfs descriptor.
++    using OpenUsb = std::function<int(XLinkDeviceState_t)>;
++    XLinkConnection(const DeviceInfo& device, std::vector<std::uint8_t> firmware, const OpenUsb& openUsb);
++#endif
++
+@@ -148,0 +156,3 @@ class XLinkConnection {
++#if defined(__linux__) && !defined(__ANDROID__)
++    int admittedUsb = -1;
++#endif
+diff --git a/src/device/Device.cpp b/src/device/Device.cpp
+index 3cdf394..e1f3a47 100644
+--- a/src/device/Device.cpp
++++ b/src/device/Device.cpp
+@@ -61,0 +62,7 @@ Device::Device(const Pipeline& pipeline, const DeviceInfo& devInfo, UsbSpeed max
++#if defined(__linux__) && !defined(__ANDROID__)
++Device::Device(const Pipeline& pipeline, UsbSpeed speed, XLinkConnection::OpenUsb openUsb)
++    : DeviceBase(pipeline.getDeviceConfig(), speed, std::move(openUsb)) {
++    tryStartPipeline(pipeline);
++}
++#endif
++
+diff --git a/src/device/DeviceBase.cpp b/src/device/DeviceBase.cpp
+index ece461c..9407f6d 100644
+--- a/src/device/DeviceBase.cpp
++++ b/src/device/DeviceBase.cpp
+@@ -677,0 +678,3 @@ void DeviceBase::closeImpl() {
++#if defined(__linux__) && !defined(__ANDROID__)
++        if(admittedUsbOnly) shouldGetCrashDump = false;
++#endif
+@@ -758,0 +762,10 @@ void DeviceBase::init(Config config, UsbSpeed maxUsbSpeed, const dai::Path& path
++#if defined(__linux__) && !defined(__ANDROID__)
++DeviceBase::DeviceBase(Config cfg, UsbSpeed speed, XLinkConnection::OpenUsb openUsb)
++    : admittedUsbOnly(true), deviceInfo("admitted-usb", "", X_LINK_UNBOOTED, X_LINK_USB_VSC, X_LINK_MYRIAD_X, X_LINK_SUCCESS) {
++    if(!openUsb) throw std::invalid_argument("An admitted USB descriptor callback is required");
++    cfg.board.usb.maxSpeed = speed;
++    init2(cfg, {}, {}, std::move(openUsb));
++}
++
++void DeviceBase::init2(Config cfg, const dai::Path& pathToMvcmd, tl::optional<const Pipeline&> pipeline, XLinkConnection::OpenUsb openUsb) {
++#else
+@@ -759,0 +773 @@ void DeviceBase::init2(Config cfg, const dai::Path& pathToMvcmd, tl::optional<co
++#endif
+@@ -856,0 +871,5 @@ void DeviceBase::init2(Config cfg, const dai::Path& pathToMvcmd, tl::optional<co
++#if defined(__linux__) && !defined(__ANDROID__)
++    if(admittedUsbOnly) {
++        connection = std::make_shared<XLinkConnection>(deviceInfo, std::move(fwWithConfig), openUsb);
++    } else
++#endif
+diff --git a/src/xlink/XLinkConnection.cpp b/src/xlink/XLinkConnection.cpp
+index 2226476..b5cfd32 100644
+--- a/src/xlink/XLinkConnection.cpp
++++ b/src/xlink/XLinkConnection.cpp
+@@ -2,0 +3,4 @@
++#if defined(__linux__) && !defined(__ANDROID__)
++#include <unistd.h>
++#endif
++
+@@ -306,0 +311,23 @@ XLinkConnection::XLinkConnection(const DeviceInfo& deviceDesc, XLinkDeviceState_
++#if defined(__linux__) && !defined(__ANDROID__)
++XLinkConnection::XLinkConnection(const DeviceInfo& device, std::vector<std::uint8_t> firmware, const OpenUsb& openUsb)
++    : bootDevice(false), deviceInfo(device) {
++    initialize();
++    const int boot = openUsb(X_LINK_UNBOOTED);
++    if(boot < 0) throw std::runtime_error("The reviewed OAK USB ROM descriptor is unavailable");
++    const auto bootStatus = XLinkBootMemoryUsbFd(boot, firmware.data(), firmware.size());
++    ::close(boot);
++    if(bootStatus != X_LINK_SUCCESS) {
++        throw std::runtime_error("Could not boot the admitted OAK: " + convertErrorCodeToString(bootStatus));
++    }
++    const int operating = openUsb(X_LINK_BOOTED);
++    if(operating < 0) throw std::runtime_error("The reviewed operating OAK USB descriptor is unavailable");
++    const auto connectStatus = XLinkConnectUsbFd(operating, &deviceLinkId);
++    if(connectStatus != X_LINK_SUCCESS) {
++        ::close(operating);
++        throw std::runtime_error("Could not connect to the admitted OAK: " + convertErrorCodeToString(connectStatus));
++    }
++    admittedUsb = operating;
++    deviceInfo.state = X_LINK_BOOTED;
++}
++#endif
++
+@@ -353,0 +381,6 @@ void XLinkConnection::close() {
++#if defined(__linux__) && !defined(__ANDROID__)
++    if(admittedUsb >= 0) {
++        ::close(admittedUsb);
++        admittedUsb = -1;
++    }
++#endif

@@ -1,0 +1,9 @@
+[package]
+name = "phoxal-mobile-collector-lift-simulation"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+phoxal.workspace = true
+phoxal-mobile-collector-lift = { path = ".." }

@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://ytd5jpsqvul7snisiuqrvfxxqm" name="INA226 I2C power monitor breakout" category="Power &amp; Safety" tags="ina226 power monitor, Sensor">
+  <include id="geometry" ownership="owned" path="geometry.component.xml"/>
+  <primary child="geometry"/>
+</component>

@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://4sd725pb3zeq2tsga7thycy7ti" name="12 V Battery Pack" category="Power &amp; Safety" tags="battery,energy,20 Wh">
+  <physical_material id="enclosure" name="Molded polymer enclosure" density="1100" friction="0.5" restitution="0"/>
+  <solid id="case" label="Battery enclosure" geometry="box" size="0.18 0.09 0.07" mass="1.2" inertia="0.0013 0.00373 0.00405 0 0 0" color="0.16 0.25 0.34 1" physical_material="enclosure"/>
+  <primary body="case"/>
+  <battery id="cell" label="Battery" body="case" capacity_j="72000" max_w="60" voltage="12" configurable="true"/>
+</component>

@@ -1,0 +1,20 @@
+<component schema="1" version="0.1.0" uid="uid://duydelnfrrdfpcridjcgdwdmri" name="Receiving tray">
+  <physical_material id="polymer" name="Printed tray polymer" density="1240" friction="0.6" restitution="0"/>
+  <solid id="foot" label="Deck mounting flange" geometry="box" size="0.050 0.024 0.003" position="0 -0.009 0.0015" color="0.23 0.32 0.36 1" physical_material="polymer"/>
+  <solid id="floor" label="Tray floor" geometry="box" size="0.080 0.094 0.005" position="0 0 0.0055" color="0.20 0.47 0.48 1" physical_material="polymer"/>
+  <solid id="front" label="Front wall" geometry="box" size="0.004 0.094 0.015" position="0.038 0 0.0155" color="0.22 0.52 0.53 1" physical_material="polymer"/>
+  <solid id="back" label="Rear wall" geometry="box" size="0.004 0.094 0.015" position="-0.038 0 0.0155" color="0.22 0.52 0.53 1" physical_material="polymer"/>
+  <solid id="left" label="Left wall" geometry="box" size="0.072 0.004 0.015" position="0 0.045 0.0155" color="0.22 0.52 0.53 1" physical_material="polymer"/>
+  <solid id="right" label="Right wall" geometry="box" size="0.072 0.004 0.015" position="0 -0.045 0.0155" color="0.22 0.52 0.53 1" physical_material="polymer"/>
+  <joint id="floor_mount" kind="fixed" a="foot" b="floor" frame_a="0 0.009 0.004" collide="false"/>
+  <joint id="front_mount" kind="fixed" a="floor" b="front" frame_a="0.038 0 0.010" collide="false"/>
+  <joint id="back_mount" kind="fixed" a="floor" b="back" frame_a="-0.038 0 0.010" collide="false"/>
+  <joint id="left_mount" kind="fixed" a="floor" b="left" frame_a="0 0.045 0.010" collide="false"/>
+  <joint id="right_mount" kind="fixed" a="floor" b="right" frame_a="0 -0.045 0.010" collide="false"/>
+  <primary body="foot"/>
+  <contact_sensor id="load" body="floor" period_ns="10000000" freshness_ns="40000000" power_w="0.05" range_n="5" axis="0 0 -1"/>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="2000000"/>
+  <simulation>
+    <custom_port port="occupied"/>
+  </simulation>
+</component>

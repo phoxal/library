@@ -1,0 +1,16 @@
+<component schema="1" version="0.1.0" uid="uid://5isecx6d7nckrh7qzs35b3zbfm" name="Collector lift">
+  <physical_material id="aluminum" name="Anodized aluminum" density="2700" friction="0.5" restitution="0"/>
+  <solid id="guide" label="Lift guide" geometry="box" size="0.016 0.034 0.072" color="0.29 0.35 0.40 1" physical_material="aluminum"/>
+  <solid id="carriage" label="Shoulder carriage" geometry="box" size="0.056 0.042 0.004" position="0.036 0 -0.034" color="0.27 0.54 0.59 1" physical_material="aluminum"/>
+  <primary body="guide"/>
+  <joint id="lift" label="Vertical travel" kind="linear" a="guide" b="carriage" frame_a="0.036 0 -0.034" axis="0 0 1" min="0" max="0.045" initial="0" collide="false">
+    <mechanics rest="0" stiffness="0" damping="3" max_effort="8"/>
+    <actuation max_force="22" max_speed="0.16" idle_w="0.1" max_w="6"/>
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.00005" power_w="0.05"/>
+  </joint>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="2000000"/>
+  <simulation>
+    <custom_port port="target"/>
+    <custom_port port="position"/>
+  </simulation>
+</component>

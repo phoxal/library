@@ -1,0 +1,13 @@
+<project schema="1" uid="uid://irtpsbaqtngfpjiyrp7xeuwseu" name="Mobile collector" entry="system.xml" length_unit="mm">
+  <definition path="system.xml"/>
+  <definition path="lift/component.xml"/>
+  <definition path="tray/component.xml"/>
+  <definition path="behaviors/collection/behavior.xml"/>
+  <definition path="transfer.scenario.xml"/>
+  <definition path="abort-loaded-pickup.scenario.xml"/>
+  <definition path="lose-grip.scenario.xml"/>
+  <definition path="fixtures/transfer.scene.xml"/>
+  <definition path="fixtures/payload.component.xml"/>
+  <definition path="fixtures/pickup-station.component.xml"/>
+  <definition path="fixtures/barrier.component.xml"/>
+</project>

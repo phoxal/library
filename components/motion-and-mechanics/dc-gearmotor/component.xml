@@ -1,0 +1,19 @@
+<component schema="1" version="0.1.0" uid="uid://lltq627rxxd6p5ykwv5rietmke" name="Bench 12 V DC Gearmotor" category="Motion &amp; Mechanics" tags="motor, gearbox, shaft, Actuator">
+  <physical_material id="alloy" name="Die-cast alloy housing" density="2700" friction="0.45" provenance="Illustrative cast housing for a generic motor. Alloy grade and contact response are assumed."/>
+  <physical_material id="steel" name="Steel output shaft" density="7850" friction="0.45" provenance="Illustrative machined steel shaft. Grade and contact response are assumed."/>
+  <solid id="housing" physical_material="alloy" label="Gearbox housing" geometry="cylinder" radius="0.019" length="0.045" mass="0.095" center="0 0 0" inertia="0.000025 0.000025 0.000017 0 0 0" color="0.22 0.25 0.29 1"/>
+  <solid id="shaft" physical_material="steel" label="Output shaft" geometry="cylinder" radius="0.006" length="0.017" position="0 0 0.031" mass="0.004" center="0 0 0" inertia="0.00000014 0.00000014 0.00000007 0 0 0" color="0.61 0.65 0.7 1"/>
+  <joint id="shaft_joint" label="Output rotation" kind="rotational" a="housing" b="shaft" frame_a="0 0 0.031" axis="0 0 1">
+    <actuation max_torque="0.24" max_speed="16" idle_w="0.1" max_w="4">
+      <servo velocity_gain="0.3" position_gain="3"/>
+    </actuation>
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.001" power_w="0.05"/>
+    <brake damping="0.005" max_torque="0.2"/>
+  </joint>
+  <primary body="housing" />
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="2000000" />
+  <simulation>
+    <map_rotational_actuator port="motor.velocity" target="shaft_joint"/>
+    <map_rotational_encoder port="encoder.state" target="shaft_joint"/>
+  </simulation>
+</component>

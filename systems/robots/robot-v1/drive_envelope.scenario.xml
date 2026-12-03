@@ -1,0 +1,8 @@
+<scenario schema="1" version="0.1.0" uid="uid://rtuuj2owi5eoni3hsbq5afbzwi" name="Forward camera coverage">
+  <template path="fixtures/clear-route.scene.xml" uid="uid://oj5c7gcnivjuzbxzb6eosbn7em"/>
+  <include id="robot" label="Robot V1" ownership="owned" path="system.xml" uid="uid://5kxlp5nn345u4vx2izkwd6wbve" position="0 0 0.09" placement="free"/>
+  <program id="drive_envelope" manifest="tests/drive_envelope/Cargo.toml" timeout_ns="2000000000"/>
+  <connection id="request" from="scenario.request" to="robot.drive_request"/>
+  <connection id="obstacle" from="robot.obstacle" to="scenario.obstacle"/>
+  <connection id="status" from="robot.drive_status" to="scenario.status"/>
+</scenario>

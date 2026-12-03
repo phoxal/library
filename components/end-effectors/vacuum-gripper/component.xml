@@ -1,0 +1,11 @@
+<component schema="1" version="0.1.0" uid="uid://54jxjyxz4dhese5p3y3cfbbyje" name="Vacuum Tool Fixture" category="End Effectors" tags="gripper, vacuum, attachment, Tool">
+  <physical_material id="surface" name="Aluminum tool body" density="2700" friction="0.7" restitution="0" provenance="Effective contact for the simplified body envelope. The small suction seal is not modeled as a separate collider."/>
+  <solid id="tool" label="Vacuum cup and body" geometry="cylinder" radius="0.025" length="0.045" position="0 0 0.0225" color="0.23 0.27 0.31 1" physical_material="surface"/>
+  <primary body="tool"/>
+  <vacuum id="cup" body="tool" position="0 0 0.0225" radius="0.025" max_force_n="30" engage_ns="20000000" power_w="4"/>
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="2000000"/>
+  <simulation>
+    <map_vacuum_command port="vacuum.set" target="cup"/>
+    <map_vacuum_state port="vacuum.grip" target="cup"/>
+  </simulation>
+</component>

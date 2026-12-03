@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://wp7wpldtybb6lflog732kmtzpi" name="Slamtec RPLIDAR A1" category="Sensing" tags="LiDAR, scanner, A1M8, 360 degrees, 5 V, Planar LiDAR">
+  <include id="hardware" ownership="owned" path="hardware.component.xml"/>
+  <primary child="hardware"/>
+</component>

@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://42oqa4ekwfcjrc7k6ov5rw5qji" name="ESP32-DevKitC V4" category="Computing &amp; Communications" tags="ESP32, Espressif, breadboard, microcontroller, host">
+  <physical_material id="fr4" name="FR-4 circuit board" density="1850" friction="0.45" provenance="Glass-epoxy substrate represents contact for this convex envelope. The connectors, module, and headers are part of the manual mass."/>
+  <solid id="board" physical_material="fr4" label="ESP32-DevKitC V4" geometry="glb" asset="assets/esp32-devkitc-v4.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="0.010" center="0.014 0.024 0" inertia="0.0000022 0.0000009 0.0000026 0 0 0" color="1 1 1 1"/>
+  <primary body="board"/>
+  <computing id="controller" label="ESP32 virtual host" body="board" profile="phoxal.virtual.v1"/>
+</component>

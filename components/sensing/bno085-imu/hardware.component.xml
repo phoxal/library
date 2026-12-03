@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://4slk4horajhwximscg7346wj5e" name="BNO085 IMU breakout, generic hardware">
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="BNO085 IMU breakout, generic" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.006" center="0 0 0" inertia="2.545e-7 3.505e-7 5.8e-7 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <imu id="motion" label="Six-axis inertial sample" body="housing" model="ideal" period_ns="10000000" freshness_ns="30000000" power_w="0.08"/>
+</component>

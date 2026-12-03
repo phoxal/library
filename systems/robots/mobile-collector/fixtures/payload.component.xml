@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://52fbg6yigbhwrbxytnoghs5voi" name="Pickup puck">
+  <physical_material id="polymer" name="Test polymer" density="1200" friction="0.55" restitution="0"/>
+  <solid id="puck" label="Pickup puck" geometry="cylinder" radius="0.028" length="0.016" color="0.92 0.72 0.24 1" physical_material="polymer"/>
+  <primary body="puck"/>
+</component>

@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://2irksk746veivohnr4dh3p4qjy" name="Rover chassis" category="Motion &amp; Mechanics" tags="rover, chassis, frame, concept">
+  <physical_material id="aluminum" name="Estimated chassis alloy" density="2700" friction="0.5" provenance="Chassis material, mass and dimensions are placeholders until final CAD."/>
+  <solid id="chassis" label="Placeholder chassis: 450 x 300 x 65 mm" geometry="box" size="0.45 0.30 0.065" mass="1.6" center="0 0 0" inertia="0.0125633333333 0.0275633333333 0.039 0 0 0" physical_material="aluminum" color="0.26 0.29 0.34 1"/>
+  <primary body="chassis"/>
+</component>

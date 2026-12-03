@@ -1,0 +1,302 @@
+diff --git a/include/XLink/XLink.h b/include/XLink/XLink.h
+index 0a77ea4..afa2bcc 100644
+--- a/include/XLink/XLink.h
++++ b/include/XLink/XLink.h
+@@ -97,0 +98,11 @@ XLinkError_t XLinkConnect(XLinkHandler_t* handler);
++#if defined(__linux__) && !defined(__ANDROID__)
++/**
++ * Connect an operating RVC2 device using an already-open Linux usbfs descriptor.
++ * The caller owns the descriptor and keeps it open until the connection closes.
++ */
++XLinkError_t XLinkConnectUsbFd(int usbFd, int* linkId);
++
++/** Upload volatile firmware to an already-open RVC2 USB ROM device. */
++XLinkError_t XLinkBootMemoryUsbFd(int usbFd, const uint8_t* buffer, unsigned long size);
++#endif
++
+diff --git a/include/XLink/XLinkPlatform.h b/include/XLink/XLinkPlatform.h
+index c8c6574..42ddf54 100644
+--- a/include/XLink/XLinkPlatform.h
++++ b/include/XLink/XLinkPlatform.h
+@@ -69,0 +70,5 @@ xLinkPlatformErrorCode_t XLinkPlatformBootBootloader(const char* name, XLinkProt
++#if defined(__linux__) && !defined(__ANDROID__)
++xLinkPlatformErrorCode_t XLinkPlatformConnectUsbFd(int usbFd, void** fd);
++xLinkPlatformErrorCode_t XLinkPlatformBootMemoryUsbFd(int usbFd, const uint8_t* buffer, unsigned long size);
++#endif
++
+diff --git a/src/pc/PlatformDeviceControl.c b/src/pc/PlatformDeviceControl.c
+index 1b1092f..68181d1 100644
+--- a/src/pc/PlatformDeviceControl.c
++++ b/src/pc/PlatformDeviceControl.c
+@@ -176,0 +177,18 @@ xLinkPlatformErrorCode_t XLinkPlatformBootFirmware(const deviceDesc_t* deviceDes
++#if defined(__linux__) && !defined(__ANDROID__)
++xLinkPlatformErrorCode_t XLinkPlatformConnectUsbFd(int usbFd, void** fd) {
++#ifdef XLINK_ENABLE_LIBUSB
++    return usbPlatformConnectFd(usbFd, fd);
++#else
++    return X_LINK_PLATFORM_USB_DRIVER_NOT_LOADED;
++#endif
++}
++
++xLinkPlatformErrorCode_t XLinkPlatformBootMemoryUsbFd(int usbFd, const uint8_t* buffer, unsigned long size) {
++#ifdef XLINK_ENABLE_LIBUSB
++    return usbPlatformBootMemoryFd(usbFd, buffer, size);
++#else
++    return X_LINK_PLATFORM_USB_DRIVER_NOT_LOADED;
++#endif
++}
++#endif
++
+diff --git a/src/pc/protocols/usb_host.cpp b/src/pc/protocols/usb_host.cpp
+index cc2657a..da65ed5 100644
+--- a/src/pc/protocols/usb_host.cpp
++++ b/src/pc/protocols/usb_host.cpp
+@@ -0,0 +1,2 @@
++#include <limits>
++
+@@ -524 +526 @@ const char* xlink_libusb_strerror(int x) {
+-static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libusb_device_handle*& handle)
++static libusb_error usb_configure_handle(libusb_device_handle* h, uint8_t* endpoint)
+@@ -528 +530 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-    libusb_device_handle *h = NULL;
++    libusb_device* dev = libusb_get_device(h);
+@@ -531,6 +532,0 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-    if((res = libusb_open(dev, &h)) < 0)
+-    {
+-        mvLog(MVLOG_DEBUG, "cannot open device: %s\n", xlink_libusb_strerror(res));
+-        return (libusb_error) res;
+-    }
+-
+@@ -541 +536,0 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-        libusb_close(h);
+@@ -550,2 +545 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-            libusb_close(h);
+-            return (libusb_error) res;
++                return (libusb_error) res;
+@@ -560 +553,0 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-        libusb_close(h);
+@@ -566 +558,0 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-        libusb_close(h);
+@@ -581 +572,0 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-            handle = h;
+@@ -586 +576,0 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
+-    libusb_close(h);
+@@ -589,0 +580,16 @@ static libusb_error usb_open_device(libusb_device *dev, uint8_t* endpoint, libus
++static libusb_error usb_open_device(libusb_device* dev, uint8_t* endpoint, libusb_device_handle*& handle)
++{
++    libusb_device_handle* opened = nullptr;
++    auto result = static_cast<libusb_error>(libusb_open(dev, &opened));
++    if (result != LIBUSB_SUCCESS) {
++        return result;
++    }
++    result = usb_configure_handle(opened, endpoint);
++    if (result == LIBUSB_SUCCESS) {
++        handle = opened;
++    } else {
++        libusb_close(opened);
++    }
++    return result;
++}
++
+@@ -641 +647 @@ static int send_file(libusb_device_handle* h, uint8_t endpoint, const void* tx_b
+-int usb_boot(const char *addr, const void *mvcmd, unsigned size)
++static int send_firmware(libusb_device_handle* h, uint8_t endpoint, const void* firmware, unsigned size, uint16_t usbVersion)
+@@ -643,10 +648,0 @@ int usb_boot(const char *addr, const void *mvcmd, unsigned size)
+-    using namespace std::chrono;
+-
+-    int rc = 0;
+-    uint8_t endpoint;
+-
+-    libusb_device *dev = nullptr;
+-    libusb_device_handle *h;
+-    uint16_t bcdusb=-1;
+-    libusb_error res = LIBUSB_ERROR_ACCESS;
+-
+@@ -663,0 +660,16 @@ int usb_boot(const char *addr, const void *mvcmd, unsigned size)
++    int result = send_file(h, endpoint, wdog_en_cmd, sizeof(wdog_en_cmd), usbVersion);
++    return result == 0 ? send_file(h, endpoint, firmware, size, usbVersion) : result;
++}
++
++int usb_boot(const char *addr, const void *mvcmd, unsigned size)
++{
++    using namespace std::chrono;
++
++    int rc = 0;
++    uint8_t endpoint;
++
++    libusb_device *dev = nullptr;
++    libusb_device_handle *h;
++    uint16_t bcdusb=-1;
++    libusb_error res = LIBUSB_ERROR_ACCESS;
++
+@@ -685,4 +697 @@ int usb_boot(const char *addr, const void *mvcmd, unsigned size)
+-        rc = send_file(h, endpoint, wdog_en_cmd, sizeof(wdog_en_cmd), bcdusb);
+-        if(rc == 0) {
+-            rc = send_file(h, endpoint, mvcmd, size, bcdusb);
+-        }
++        rc = send_firmware(h, endpoint, mvcmd, size, bcdusb);
+@@ -709,0 +719,71 @@ int usb_boot(const char *addr, const void *mvcmd, unsigned size)
++#if defined(__linux__) && !defined(__ANDROID__)
++namespace {
++struct DescriptorContext {
++    libusb_context* handle = nullptr;
++
++    DescriptorContext() {
++        libusb_init_option options = {};
++        options.option = LIBUSB_OPTION_NO_DEVICE_DISCOVERY;
++        libusb_init_context(&handle, &options, 1);
++    }
++
++    ~DescriptorContext() {
++        if (handle) libusb_exit(handle);
++    }
++};
++
++xLinkPlatformErrorCode_t open_usb_fd(int fd, uint16_t product, libusb_device_handle*& handle, uint8_t& endpoint, uint16_t& usbVersion)
++{
++    static DescriptorContext context;
++    if (!context.handle) return X_LINK_PLATFORM_USB_DRIVER_NOT_LOADED;
++
++    libusb_device_handle* wrapped = nullptr;
++    int status = libusb_wrap_sys_device(context.handle, fd, &wrapped);
++    if (status != LIBUSB_SUCCESS) return X_LINK_PLATFORM_ERROR;
++
++    libusb_device_descriptor identity = {};
++    status = libusb_get_device_descriptor(libusb_get_device(wrapped), &identity);
++    if (status != LIBUSB_SUCCESS || identity.idVendor != DEFAULT_UNBOOTVID || identity.idProduct != product) {
++        libusb_close(wrapped);
++        return X_LINK_PLATFORM_DEVICE_NOT_FOUND;
++    }
++    status = usb_configure_handle(wrapped, &endpoint);
++    if (status != LIBUSB_SUCCESS) {
++        libusb_close(wrapped);
++        if (status == LIBUSB_ERROR_ACCESS) return X_LINK_PLATFORM_INSUFFICIENT_PERMISSIONS;
++        if (status == LIBUSB_ERROR_BUSY) return X_LINK_PLATFORM_DEVICE_BUSY;
++        return X_LINK_PLATFORM_ERROR;
++    }
++    usbVersion = identity.bcdUSB;
++    handle = wrapped;
++    return X_LINK_PLATFORM_SUCCESS;
++}
++} // namespace
++
++xLinkPlatformErrorCode_t usbPlatformBootMemoryFd(int fd, const uint8_t* firmware, unsigned long size)
++{
++    if (size > std::numeric_limits<unsigned>::max()) return X_LINK_PLATFORM_INVALID_PARAMETERS;
++    libusb_device_handle* wrapped = nullptr;
++    uint8_t endpoint = 0;
++    uint16_t usbVersion = 0;
++    const auto status = open_usb_fd(fd, DEFAULT_UNBOOTPID_2485, wrapped, endpoint, usbVersion);
++    if (status != X_LINK_PLATFORM_SUCCESS) return status;
++    const int result = send_firmware(wrapped, endpoint, firmware, static_cast<unsigned>(size), usbVersion);
++    libusb_release_interface(wrapped, 0);
++    libusb_close(wrapped);
++    return result == 0 ? X_LINK_PLATFORM_SUCCESS : X_LINK_PLATFORM_ERROR;
++}
++
++xLinkPlatformErrorCode_t usbPlatformConnectFd(int fd, void** link)
++{
++    libusb_device_handle* wrapped = nullptr;
++    uint8_t endpoint = 0;
++    uint16_t usbVersion = 0;
++    const auto status = open_usb_fd(fd, DEFAULT_OPENPID, wrapped, endpoint, usbVersion);
++    if (status == X_LINK_PLATFORM_SUCCESS) {
++        *link = createPlatformDeviceFdKey(wrapped);
++    }
++    return status;
++}
++#endif
++
+diff --git a/src/pc/protocols/usb_host.h b/src/pc/protocols/usb_host.h
+index 1103fa4..53cb89b 100644
+--- a/src/pc/protocols/usb_host.h
++++ b/src/pc/protocols/usb_host.h
+@@ -47,0 +48,4 @@ int get_pid_by_name(const char* name);
++#if defined(__linux__) && !defined(__ANDROID__)
++xLinkPlatformErrorCode_t usbPlatformConnectFd(int usbFd, void** fd);
++xLinkPlatformErrorCode_t usbPlatformBootMemoryFd(int usbFd, const uint8_t* buffer, unsigned long size);
++#endif
+diff --git a/src/shared/XLinkDevice.c b/src/shared/XLinkDevice.c
+index f28683c..34e1242 100644
+--- a/src/shared/XLinkDevice.c
++++ b/src/shared/XLinkDevice.c
+@@ -226,0 +227,31 @@ XLinkError_t XLinkSearchForDevices(const deviceDesc_t in_deviceRequirements,
++static XLinkError_t finishConnection(xLinkDesc_t* link, int* id)
++{
++    XLINK_RET_ERR_IF(
++        DispatcherStart(&link->deviceHandle) != X_LINK_SUCCESS, X_LINK_TIMEOUT);
++
++    xLinkEvent_t event = {0};
++
++    event.header.type = XLINK_PING_REQ;
++    event.deviceHandle = link->deviceHandle;
++    DispatcherAddEvent(EVENT_LOCAL, &event);
++
++    if (DispatcherWaitEventComplete(&link->deviceHandle, XLINK_NO_RW_TIMEOUT)) {
++        DispatcherClean(&link->deviceHandle);
++        return X_LINK_TIMEOUT;
++    }
++
++    link->peerState = XLINK_UP;
++    #if (!defined(_WIN32) && !defined(_WIN64) )
++        link->usbConnSpeed = get_usb_speed();
++        mv_strcpy(link->mxSerialId, XLINK_MAX_MX_ID_SIZE, get_mx_serial());
++    #else
++        link->usbConnSpeed = X_LINK_USB_SPEED_UNKNOWN;
++        mv_strcpy(link->mxSerialId, XLINK_MAX_MX_ID_SIZE, "UNKNOWN");
++    #endif
++
++    link->hostClosedFD = 0;
++    *id = link->id;
++    return X_LINK_SUCCESS;
++}
++
++
+@@ -257,2 +288,2 @@ XLinkError_t XLinkConnect(XLinkHandler_t* handler)
+-    XLINK_RET_ERR_IF(
+-        DispatcherStart(&link->deviceHandle) != X_LINK_SUCCESS, X_LINK_TIMEOUT);
++    return finishConnection(link, &handler->linkId);
++}
+@@ -260 +290,0 @@ XLinkError_t XLinkConnect(XLinkHandler_t* handler)
+-    xLinkEvent_t event = {0};
+@@ -262,3 +291,0 @@ XLinkError_t XLinkConnect(XLinkHandler_t* handler)
+-    event.header.type = XLINK_PING_REQ;
+-    event.deviceHandle = link->deviceHandle;
+-    DispatcherAddEvent(EVENT_LOCAL, &event);
+@@ -266,3 +293,11 @@ XLinkError_t XLinkConnect(XLinkHandler_t* handler)
+-    if (DispatcherWaitEventComplete(&link->deviceHandle, XLINK_NO_RW_TIMEOUT)) {
+-        DispatcherClean(&link->deviceHandle);
+-        return X_LINK_TIMEOUT;
++#if defined(__linux__) && !defined(__ANDROID__)
++XLinkError_t XLinkConnectUsbFd(int usbFd, int* id)
++{
++    XLINK_RET_IF(usbFd < 0 || id == NULL || glHandler == NULL);
++    xLinkDesc_t* link = getNextAvailableLink();
++    XLINK_RET_IF(link == NULL);
++    link->deviceHandle.protocol = X_LINK_USB_VSC;
++    int status = XLinkPlatformConnectUsbFd(usbFd, &link->deviceHandle.xLinkFD);
++    if (status != X_LINK_PLATFORM_SUCCESS) {
++        freeGivenLink(link);
++        return parsePlatformError(status);
+@@ -270,13 +305 @@ XLinkError_t XLinkConnect(XLinkHandler_t* handler)
+-
+-    link->peerState = XLINK_UP;
+-    #if (!defined(_WIN32) && !defined(_WIN64) )
+-        link->usbConnSpeed = get_usb_speed();
+-        mv_strcpy(link->mxSerialId, XLINK_MAX_MX_ID_SIZE, get_mx_serial());
+-    #else
+-        link->usbConnSpeed = X_LINK_USB_SPEED_UNKNOWN;
+-        mv_strcpy(link->mxSerialId, XLINK_MAX_MX_ID_SIZE, "UNKNOWN");
+-    #endif
+-
+-    link->hostClosedFD = 0;
+-    handler->linkId = link->id;
+-    return X_LINK_SUCCESS;
++    return finishConnection(link, id);
+@@ -284,0 +308,6 @@ XLinkError_t XLinkConnect(XLinkHandler_t* handler)
++XLinkError_t XLinkBootMemoryUsbFd(int usbFd, const uint8_t* buffer, unsigned long size)
++{
++    XLINK_RET_IF(usbFd < 0 || buffer == NULL || size == 0);
++    return parsePlatformError(XLinkPlatformBootMemoryUsbFd(usbFd, buffer, size));
++}
++#endif

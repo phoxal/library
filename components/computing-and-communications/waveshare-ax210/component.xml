@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://jhtq66yomg4mccx5low6pm7hy4" name="Waveshare Wireless AX210 M.2" category="Computing &amp; Communications" tags="waveshare ax210">
+  <include id="geometry" ownership="owned" path="geometry.component.xml"/>
+  <primary child="geometry"/>
+</component>

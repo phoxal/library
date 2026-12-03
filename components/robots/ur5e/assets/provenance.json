@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description",
+  "revision": "0eb1a861f7772fceb38510d90fa2f98ec668070c",
+  "license": "BSD-3-Clause (UR5e)",
+  "meshes": [
+    {
+      "link": "base",
+      "source": "meshes/ur5e/visual/base.dae",
+      "source_sha256": "c30e4d7228ef633dca2a02c26df2316741f6642cb6333e8289dba6e6d0b22819",
+      "glb_sha256": "ff1de2c8e22b09d5fb59c96450b19e4d2e690deb825cc25b8754bc43cc5129b1",
+      "triangles": 4838,
+      "bytes": 371124
+    },
+    {
+      "link": "shoulder",
+      "source": "meshes/ur5e/visual/shoulder.dae",
+      "source_sha256": "c581bfa55b86061d9b99d315ed53817b6b693e6a500643bbf9bbb783322d585d",
+      "glb_sha256": "699b63f84484cda7a2d378d3e46d250eb552a6e1ac00cd37f8e3d99e72508edc",
+      "triangles": 23290,
+      "bytes": 1838952
+    },
+    {
+      "link": "upper_arm",
+      "source": "meshes/ur5e/visual/upperarm.dae",
+      "source_sha256": "c040a05bb224f14cfab6aa6704d70cbb773ada940eca9a3e34e6ce486c4c4c29",
+      "glb_sha256": "341a9fc9e6988b7b07a00cf7b5bb5a12395aeda0e3cbe584dbddffbb06767330",
+      "triangles": 40124,
+      "bytes": 3184280
+    },
+    {
+      "link": "forearm",
+      "source": "meshes/ur5e/visual/forearm.dae",
+      "source_sha256": "04694bf57dac46e9b8bc7c30f2eec75a1bc762e1f1a879ea30c944f24cacbad8",
+      "glb_sha256": "10f54cc171708920b012c5879569465599881231b11c7e88664c6054f8f1327a",
+      "triangles": 15058,
+      "bytes": 1184780
+    },
+    {
+      "link": "wrist_1",
+      "source": "meshes/ur5e/visual/wrist1.dae",
+      "source_sha256": "a07a3d96d2540f9be12e4a07bcb8577d9f1e36005920c396a407804343a3b588",
+      "glb_sha256": "757686ee835b3e1399903f03205b48902de7378be57319f517d78dbd9f4d2b82",
+      "triangles": 17288,
+      "bytes": 1348160
+    },
+    {
+      "link": "wrist_2",
+      "source": "meshes/ur5e/visual/wrist2.dae",
+      "source_sha256": "982fa42933c6f81629882ad7975e9ba5dac5d474a6b56694e233708376cf840e",
+      "glb_sha256": "68e5545981530e03be23ccbfa9240d33d1c8999fcb16e9ef2be40447d1d5a663",
+      "triangles": 20280,
+      "bytes": 1589460
+    },
+    {
+      "link": "wrist_3",
+      "source": "meshes/ur5e/visual/wrist3.dae",
+      "source_sha256": "7a7664ac4adcd53b0870fe6a2b8b975693d846dd4d07a5f44194c7d16f4890ba",
+      "glb_sha256": "6ab52186c943bce340b5dbce1ea67a9e90b5df04f51d2fa37e63ccd887238027",
+      "triangles": 911,
+      "bytes": 65516
+    }
+  ]
+}

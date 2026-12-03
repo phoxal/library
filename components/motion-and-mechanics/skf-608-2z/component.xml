@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://ryrrpgs5rfesbjcwgzzejdttlm" name="SKF 608-2Z/C3 bearing" category="Motion &amp; Mechanics" tags="608, bearing, steel, roller, Mechanical part">
+  <physical_material id="bearing_steel" name="Bearing steel" density="7810" friction="0.42" restitution="0.05" provenance="Illustrative dry contact with the bearing outer race"/>
+  <solid id="roller" geometry="glb" asset="assets/skf-608-2z.glb" scale="0.001" up="+Y" forward="+X" collider="convex" physical_material="bearing_steel" mass="0.0121" center="0 0 0" inertia="0.000000452 0.000000452 0.000000806 0 0 0" rolling_resistance_m="0.000015" color="1 1 1 1"/>
+  <primary body="roller"/>
+</component>

@@ -1,0 +1,13 @@
+<component schema="1" version="0.1.0" uid="uid://fkjdnghr7pcx27liiehjwxg2mi" name="Collection tray">
+  <physical_material id="surface" name="Test polymer" density="1200" friction="0.6" restitution="0"/>
+  <solid id="floor" geometry="box" size="0.16 0.16 0.012" position="0 0 0.006" color="0.19 0.55 0.54 1" physical_material="surface"/>
+  <solid id="front" geometry="box" size="0.012 0.16 0.048" position="0.074 0 0.036" color="0.19 0.55 0.54 1" physical_material="surface"/>
+  <solid id="back" geometry="box" size="0.012 0.16 0.048" position="-0.074 0 0.036" color="0.19 0.55 0.54 1" physical_material="surface"/>
+  <solid id="left" geometry="box" size="0.136 0.012 0.048" position="0 0.074 0.036" color="0.19 0.55 0.54 1" physical_material="surface"/>
+  <solid id="right" geometry="box" size="0.136 0.012 0.048" position="0 -0.074 0.036" color="0.19 0.55 0.54 1" physical_material="surface"/>
+  <primary body="floor"/>
+  <joint id="hold_front" a="floor" b="front" kind="fixed" frame_a="0.074 0 0.03"/>
+  <joint id="hold_back" a="floor" b="back" kind="fixed" frame_a="-0.074 0 0.03"/>
+  <joint id="hold_left" a="floor" b="left" kind="fixed" frame_a="0 0.074 0.03"/>
+  <joint id="hold_right" a="floor" b="right" kind="fixed" frame_a="0 -0.074 0.03"/>
+</component>

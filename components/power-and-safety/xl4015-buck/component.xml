@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://ufkwymk2ybevnm5lzu6ywkq7py" name="XL4015 adjustable DC-DC buck module" category="Power &amp; Safety" tags="xl4015 buck, Power electronics">
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="XL4015 adjustable DC-DC buck module" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.028" center="0 0 0" inertia="0.00000210233333333 0.00000758333333333 0.00000863566666667 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+</component>

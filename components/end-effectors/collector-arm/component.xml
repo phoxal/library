@@ -1,0 +1,8 @@
+<component schema="1" version="0.1.0" uid="uid://thp74zwhuah6oeu5ezc4ybn4me" name="Collector arm" category="End Effectors" tags="collector, swing arm, vacuum, Actuator">
+  <include id="shoulder" label="Shoulder motor" ownership="external" path="../../motion-and-mechanics/dc-gearmotor/component.xml" uid="uid://lltq627rxxd6p5ykwv5rietmke"/>
+  <include id="link" label="Collector link" ownership="owned" path="link.component.xml" position="0.06 0 0.0465"/>
+  <include id="tool" label="Vacuum tool" ownership="external" path="../vacuum-gripper/component.xml" uid="uid://54jxjyxz4dhese5p3y3cfbbyje" position="0.125 0 0.0395" rotation="1 0 0 0"/>
+  <primary child="shoulder"/>
+  <attachment id="link_mount" label="Link mount" a="shoulder.solid:shaft" b="link.solid:bar" frame_a="0 0 0.0085" frame_b="-0.06 0 -0.007" collide="false"/>
+  <attachment id="tool_mount" label="Vacuum tool mount" a="link.solid:bar" b="tool.solid:tool" frame_a="0.065 0 -0.007" rotation_a="1 0 0 0" frame_b="0 0 -0.0225" collide="false"/>
+</component>

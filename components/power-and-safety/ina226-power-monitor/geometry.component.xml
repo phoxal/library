@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://e7sevwwex5hgjmujde4n4a7u7a" name="INA226 I2C power monitor breakout">
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="INA226 I2C power monitor breakout" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.008" center="0 0 0" inertia="3.65333333333e-7 5.28666666667e-7 8.08666666667e-7 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+</component>

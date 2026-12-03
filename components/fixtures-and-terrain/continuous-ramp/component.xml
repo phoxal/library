@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://fn7po22ysjhwpaxqqp4nuavooa" name="15° continuous pitch test ramp" category="Fixtures &amp; Terrain" tags="terrain, ramp, pitch, mobility, Test terrain">
+  <physical_material id="sealed_wood" name="Sealed wood deck" density="700" friction="0.65" restitution="0.02" provenance="Illustrative dry test coupon"/>
+  <solid id="deck" label="Continuous pitch fixture" geometry="glb" asset="assets/continuous-ramp.glb" scale="0.001" up="+Y" forward="+X" collider="static_mesh" physical_material="sealed_wood" mass="21" center="0.725 0 0.035" inertia="0.14 3.78 3.87 0 0 0" color="1 1 1 1"/>
+  <primary body="deck"/>
+</component>

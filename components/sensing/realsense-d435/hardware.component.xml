@@ -1,0 +1,7 @@
+<component schema="1" version="0.1.0" uid="uid://v2mozlqu5fcatpbpu5owtw2wza" name="RealSense D435 hardware">
+  <physical_material id="aluminum" name="Aluminum camera enclosure" density="2700" friction="0.5" provenance="Aluminum body follows the enclosure reference. Contact coefficients are assumed and small optical windows are included in the manual mass."/>
+  <solid id="housing" physical_material="aluminum" label="D435 aluminum housing" geometry="glb" asset="assets/realsense-d435.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="0.072" center="0 0 0" inertia="0.00005235 0.0000075 0.00005235 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <camera id="depth" label="D435 depth stream" body="housing" position="0.0082 0.0175 0" rotation="0.5 0.5 0.5 0.5" format="depth" width="31" height="17" intrinsics="16.333591942 15.334405920 15.5 8.5" stereo="0.05 446.802773119 0.03125" min_m="0.28" max_m="10" period_ns="34000000" freshness_ns="68000000" power_w="2.85"/>
+  <camera id="rgb" label="D435 color stream" body="housing" position="0.0124 0.0325 0" rotation="0.5 0.5 0.5 0.5" format="rgb" width="29" height="17" intrinsics="21.097630916 22.143257050 14.5 8.5" min_m="0.1" max_m="10" period_ns="34000000" freshness_ns="68000000" power_w="0.4"/>
+</component>

@@ -1,0 +1,14 @@
+<project schema="1" uid="uid://sz4giyeqljfvvm3aaacmywhxx4" name="Phoxal Robot V1" entry="system.xml">
+  <definition path="system.xml"/>
+  <definition path="drive_distance.scenario.xml"/>
+  <definition path="depth_stop.scenario.xml"/>
+  <definition path="drive_envelope.scenario.xml"/>
+  <definition path="narrow_obstacle.scenario.xml"/>
+  <definition path="partial_obstacle.scenario.xml"/>
+  <definition path="fixtures/clear-route.scene.xml"/>
+  <definition path="fixtures/obstacle-stop.scene.xml"/>
+  <definition path="fixtures/barrier.component.xml"/>
+  <definition path="fixtures/depth-post.component.xml"/>
+  <definition path="fixtures/narrow-obstacle.scene.xml"/>
+  <definition path="fixtures/partial-obstacle.scene.xml"/>
+</project>

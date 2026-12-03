@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://pvp3y4kiwzzyuliwkwkcphdpfi" name="Steel test load">
+  <physical_material id="surface" name="Steel" density="7850" friction="0.55" restitution="0"/>
+  <solid id="load" label="Steel test load" geometry="cylinder" radius="0.065" length="0.042" color="0.55 0.62 0.68 1" physical_material="surface"/>
+  <primary body="load"/>
+</component>

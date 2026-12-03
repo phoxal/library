@@ -1,0 +1,21 @@
+<component schema="1" version="0.1.0" uid="uid://2i5te7vqx4u77rbnin4cmswz3u" name="Electric Parallel-Jaw Gripper" category="End Effectors" tags="gripper, tool, electric">
+  <physical_material id="aluminum" name="Aluminum gripper body" density="2700" friction="0.5" provenance="Illustrative alloy housing for an unbranded gripper. Contact coefficients are estimated."/>
+  <physical_material id="grip_surface" name="High-grip elastomer pads" density="1000" friction="2.0" restitution="0" provenance="Illustrative grip coefficient for the workcell fixture. Pad chemistry and measured friction are unverified."/>
+  <solid id="palm" physical_material="aluminum" label="Gripper palm" geometry="box" size="0.095 0.038 0.028" position="0 0 0.020" mass="0.4" center="0 0 0" inertia="0.00008 0.00033 0.00035 0 0 0" color="0.18 0.22 0.27 1"/>
+  <solid id="left" label="Left finger" geometry="box" size="0.012 0.070 0.044" position="-0.046 0 0.068" mass="0.045" center="0 0 0" inertia="0.00002 0.000021 0.000004 0 0 0" color="0.27 0.38 0.48 1" physical_material="grip_surface"/>
+  <solid id="right" label="Right finger" geometry="box" size="0.012 0.070 0.044" position="0.046 0 0.068" mass="0.045" center="0 0 0" inertia="0.00002 0.000021 0.000004 0 0 0" color="0.27 0.38 0.48 1" physical_material="grip_surface"/>
+  <joint id="left_slide" label="Left jaw slide" kind="linear" a="palm" b="left" frame_a="-0.046 0 0.048" axis="1 0 0" min="0" max="0.035">
+    <actuation max_force="25" max_speed="0.6" idle_w="0.1" max_w="15" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.0001" power_w="0.03"/>
+  </joint>
+  <joint id="right_slide" label="Right jaw slide" kind="linear" a="palm" b="right" frame_a="0.046 0 0.048" axis="-1 0 0" min="0" max="0.035">
+    <actuation max_force="25" max_speed="0.6" idle_w="0.1" max_w="15" />
+    <encoder period_ns="10000000" freshness_ns="30000000" resolution="0.0001" power_w="0.03"/>
+  </joint>
+  <primary body="palm" />
+  <computing id="controller" body="palm" profile="phoxal.virtual.v1" />
+  <driver manifest="driver/Cargo.toml" tick_ns="10000000" memory_bytes="131072" fuel_per_callback="2000000" />
+  <simulation>
+    <custom_port port="grip" />
+  </simulation>
+</component>

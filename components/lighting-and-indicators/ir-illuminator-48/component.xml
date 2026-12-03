@@ -1,0 +1,5 @@
+<component schema="1" version="0.1.0" uid="uid://tnsxa6rukj2l55mjmwylymgorm" name="48-LED IR illuminator, optional" category="Lighting &amp; Indicators" tags="ir illuminator 48, Illumination">
+  <physical_material id="aluminum" name="Aluminum housing" density="2700" friction="0.50" provenance="Estimated alloy, finish and contact coefficient."/>
+  <solid id="housing" label="48-LED IR illuminator, optional" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="aluminum" mass="0.25" center="0 0 0" inertia="0.000163541666667 0.000287041666667 0.000163541666667 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+</component>

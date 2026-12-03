@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://4pgwj4wl5n3i56u6isnmk2pmpu" name="Pololu D24V90F5 5V 9A buck" category="Power &amp; Safety" tags="pololu d24v90f5, Power electronics">
+  <include id="geometry" ownership="owned" path="geometry.component.xml"/>
+  <primary child="geometry"/>
+</component>

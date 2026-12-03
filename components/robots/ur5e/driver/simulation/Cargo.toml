@@ -1,0 +1,10 @@
+[package]
+name = "phoxal-review-arm-simulation"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+phoxal.workspace = true
+phoxal-review-arm = { path = ".." }
+libm = "0.2"

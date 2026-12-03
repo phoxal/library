@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://lx2hwrjufbao5a7rben4qn4vpu" name="Waveshare Wireless AX210 M.2">
+  <procurement kind="purchased" manufacturer="Waveshare" part_number="Wireless-AX210" product_url="https://www.waveshare.com/wireless-ax210.htm"/>
+  <physical_material id="fr4" name="FR-4 PCB contact" density="1850" friction="0.45" provenance="Contact proxy. Manual mass includes chips and connectors."/>
+  <solid id="housing" label="Waveshare Wireless AX210 M.2" geometry="glb" asset="assets/model.glb" scale="1" up="+Z" forward="+X" collider="convex" physical_material="fr4" mass="0.003" center="0 0 0" inertia="2.2644e-7 1.2244e-7 3.46e-7 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+</component>

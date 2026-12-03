@@ -1,0 +1,4 @@
+<component schema="1" version="0.1.0" uid="uid://6ms5a3dfbrldudsrjdorcbzmhq" name="BNO085 IMU breakout, generic" category="Sensing" tags="bno085 imu, Sensor">
+  <include id="hardware" ownership="owned" path="hardware.component.xml"/>
+  <primary child="hardware"/>
+</component>

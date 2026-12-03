@@ -1,0 +1,6 @@
+<scene schema="1" version="0.1.0" uid="uid://odbrg7exfndx7hitvtsewp2tm4" name="Robot V1 obstacle-stop trial">
+  <environment ground="true" gravity="0 0 -9.80665" step_ns="1000000"/>
+  <include id="barrier" label="Barrier" ownership="owned" path="barrier.component.xml" uid="uid://mwcopqgf6zg75lya6x42awsgb4" position="0.90 0 0.24" placement="fixed">
+    <anchor endpoint="primary"/>
+  </include>
+</scene>

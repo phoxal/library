@@ -1,0 +1,6 @@
+<component schema="1" version="0.1.0" uid="uid://3gdgodv55zhpngnthle7hzms7a" name="Slamtec RPLIDAR A1 hardware">
+  <physical_material id="polymer" name="Molded polymer housing" density="1100" friction="0.45" provenance="Modeling assumption for contact with the outer housing. Exact resin and optical-head construction are unverified."/>
+  <solid id="housing" physical_material="polymer" label="A1M8 optical head and base" geometry="glb" asset="assets/rplidar-a1.glb" scale="0.001" up="+Y" forward="+X" collider="convex" mass="0.17" center="0 0 -0.003" inertia="0.000094 0.000122 0.000181 0 0 0" color="1 1 1 1"/>
+  <primary body="housing"/>
+  <range_sensor id="scan" label="A1 planar scan" body="housing" position="0 0 0.02125" rotation="0.5 0.5 0.5 0.5" min_m="0.15" max_m="12" rays="32" field_of_view_deg="360" error_ratio="0.01" period_ns="182000000" freshness_ns="364000000" power_w="0.5"/>
+</component>
