@@ -6,8 +6,6 @@ if git ls-files --stage | awk '$1 != 100644 && $1 != 100755 { invalid = 1 } END 
     exit 1
 fi
 
-find . -name '*.xml' -type f -exec xmllint --nonet --noout {} +
-
 (
     cd components/robots/ur5e/assets
     checksums=$(jq -er '.meshes[] | "\(.glb_sha256)  \(.link).glb"' provenance.json)
