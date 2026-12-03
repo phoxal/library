@@ -20,7 +20,11 @@ A Project pins one exact Library tag and commit.
 Use `phoxal-studio project fetch` to restore the saved Project's snapshot.
 Publishing new definitions or versions uses an ordinary Git tag.
 
-See the [third-party notices](NOTICE.md) for asset provenance and upstream licenses.
+## License
+
+Original Phoxal source code, digital models, and documentation in this repository are available under the [MIT License](LICENSE).
+Third-party assets and vendored changes retain the terms recorded in the [third-party notices](NOTICE.md) and their accompanying license files.
+Keep the applicable copyright and license notices when redistributing Library files.
 
 ## Components and Systems
 
