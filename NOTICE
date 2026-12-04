@@ -1,0 +1,26 @@
+Phoxal Library third-party notices
+
+UR5e visual meshes
+  The visual link GLBs derive from Universal Robots ROS 2 Description at
+  0eb1a861f7772fceb38510d90fa2f98ec668070c.
+  Source: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/0eb1a861f7772fceb38510d90fa2f98ec668070c
+  BSD notice: components/robots/ur5e/assets/LICENSE.upstream
+  Mesh provenance: components/robots/ur5e/assets/provenance.json
+
+ESP32-DevKitC V4 models
+  The STEP model is from Innerscene under CC0 1.0 Universal.
+  Studio's viewport mesh derives from that STEP model.
+  Source: https://www.innerscene.com/tools/library/3d-parts/esp32-devkitc-v4-layout-1ab70892
+  Terms: https://creativecommons.org/publicdomain/zero/1.0/
+  Checksums: components/computing-and-communications/esp32-devkitc-v4/assets/SHA256SUMS
+
+OAK-D Lite AF Driver patches
+  depthai-descriptors.patch modifies DepthAI Core at
+  bd34eb5637640f23250170acc37f08ef11fc2c5f under its MIT license.
+  Source: https://github.com/luxonis/depthai-core/tree/bd34eb5637640f23250170acc37f08ef11fc2c5f
+  Notice: components/sensing/oak-d-lite-af/driver/hardware/native/LICENSE.depthai
+
+  xlink-descriptors.patch modifies XLink at
+  b0be8f9d9d24eac43fbe4ac9313f9afe425c6dba under its Apache 2.0 license.
+  Source: https://github.com/luxonis/XLink/tree/b0be8f9d9d24eac43fbe4ac9313f9afe425c6dba
+  Notice: components/sensing/oak-d-lite-af/driver/hardware/native/LICENSE.xlink
